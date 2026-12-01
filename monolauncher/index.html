@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MonoLauncher – Datenschutz &amp; Nutzungsbedingungen · AJ Clarity Systems</title>
+<meta name="description" content="Datenschutzerklärung, Nutzungsbedingungen und Impressum für MonoLauncher von AJ Clarity Systems.">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #ffffff;
+    --card: #f6f7f5;
+    --text: #1c2419;
+    --soft: #5a6a56;
+    --line: #e1e8dd;
+    --accent: #3d6b46;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14180f;
+      --card: #1d2318;
+      --text: #e8eee4;
+      --soft: #9fb098;
+      --line: #2d3626;
+      --accent: #8fc39a;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 0 20px 80px;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  main { max-width: 46rem; margin: 0 auto; }
+
+  header {
+    padding: 48px 0 20px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 28px;
+  }
+  h1 { font-size: 1.6rem; margin: 0 0 6px; }
+  .subtitle { color: var(--soft); margin: 0; font-size: 0.95rem; }
+
+  .switch { margin-top: 22px; display: flex; gap: 8px; }
+  .switch button {
+    font: inherit;
+    font-size: 0.9rem;
+    padding: 7px 15px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--text);
+    cursor: pointer;
+  }
+  .switch button[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+    font-weight: 600;
+  }
+
+  .intro { color: var(--soft); font-size: 0.95rem; margin: 0 0 22px; }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-bottom: 26px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  nav a {
+    font-size: 0.9rem;
+    padding: 6px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--accent);
+    text-decoration: none;
+  }
+  nav a:hover { border-color: var(--accent); }
+
+  section { padding-top: 28px; }
+  h2 { font-size: 1.3rem; margin: 0 0 4px; scroll-margin-top: 20px; }
+  h3 { font-size: 1rem; margin: 24px 0 4px; }
+  p { margin: 0 0 12px; }
+  ul { margin: 0 0 14px; padding-left: 20px; }
+  li { margin-bottom: 6px; }
+  .updated { color: var(--soft); font-size: 0.85rem; margin-bottom: 18px; }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    color: var(--soft);
+    font-size: 0.85rem;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  .js .lang[hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>MonoLauncher</h1>
+    <p class="subtitle">AJ Clarity Systems · Datenschutz &amp; Nutzungsbedingungen</p>
+    <div class="switch" role="group" aria-label="Sprache / Language">
+      <button type="button" data-set="de" aria-pressed="true">Deutsch</button>
+      <button type="button" data-set="en" aria-pressed="false">English</button>
+    </div>
+  </header>
+
+  <div class="lang" data-lang="de" lang="de">
+    <p class="intro">MonoLauncher arbeitet vollständig offline. Deine Favoriten, Nutzungszeiten, App-Limits, Notizen und Kalendertermine verlassen niemals dein Gerät.</p>
+    <nav>
+      <a href="#privacy-de">Datenschutz</a>
+      <a href="#terms-de">Nutzungsbedingungen</a>
+      <a href="#imprint-de">Impressum</a>
+      <a href="../">← Alle Apps</a>
+    </nav>
+
+    <section id="privacy-de">
+      <h2>Datenschutzerklärung</h2>
+      <p class="updated">Stand 2026-12-01</p>
+
+      <h3>1. Verantwortlicher</h3>
+      <p>AJ Clarity Systems · Inhaber: Alexander Jentzsch, Mühlbauerweg 15, 09128 Chemnitz, Deutschland · E-Mail: support@ajclaritysystems.com</p>
+
+      <h3>2. Grundsatz: 100 % lokal auf deinem Gerät</h3>
+      <p>MonoLauncher betreibt keine eigenen Server, erstellt kein Nutzerkonto und verwendet keine Werbe- oder Tracking-SDKs (kein Google Analytics, kein Meta SDK, kein Crash-Tracking an Dritte). Alle Einstellungen, Favoriten, Notizen, App-Limits und Passwort-Hashes werden ausschließlich lokal im geschützten App-Speicher (Android DataStore) gespeichert.</p>
+
+      <h3>3. Welche Android-Berechtigungen genutzt werden (und warum)</h3>
+      <ul>
+        <li><strong>Installierte Apps abfragen (QUERY_ALL_PACKAGES):</strong> Erforderlich, weil MonoLauncher ein Android-Startbildschirm (Launcher) ist und dir deine installierten Apps anzeigen und starten muss. Die App-Liste wird niemals übertragen.</li>
+        <li><strong>Nutzungsdatenzugriff (PACKAGE_USAGE_STATS, optional):</strong> Nur wenn du App-Zeitlimits, die 3-Sekunden-Pause oder den Bildschirmzeit-Balken nutzt. Dient ausschließlich der lokalen Anzeige deiner täglichen/wöchentlichen Nutzungszeit.</li>
+        <li><strong>Über anderen Apps einblenden (SYSTEM_ALERT_WINDOW, optional):</strong> Nur erforderlich, um bei Erreichen eines selbst gesetzten App-Limits den Sperrbildschirm anzuzeigen.</li>
+        <li><strong>Kalender lesen (READ_CALENDAR, optional):</strong> Nur wenn du das eingebaute Kalender-Pop-up öffnest, um deine nächsten 7 Tage lokal anzuzeigen. Es werden keine Termine verändert oder hochgeladen.</li>
+        <li><strong>Bitte nicht stören (ACCESS_NOTIFICATION_POLICY, optional):</strong> Nur wenn du im optionalen Fokus-Modus Benachrichtigungen stummschalten möchtest.</li>
+        <li><strong>Hintergrundbild setzen (SET_WALLPAPER, optional):</strong> Nur wenn du auf den Button tippst, um ein Theme-Wallpaper auf deinen Hintergrund/Sperrbildschirm anzuwenden.</li>
+      </ul>
+
+      <h3>4. In-App-Kauf über Google Play</h3>
+      <p>Wenn du MonoLauncher Pro (einmaliger Kauf, kein Abo) freischaltest, erfolgt die Zahlungsabwicklung ausschließlich über Google Play (Google Ireland Limited). AJ Clarity Systems erhält dabei keinerlei Zahlungs- oder Kontodaten, sondern lediglich die Bestätigung von Google Play, dass der Kauf aktiv ist.</p>
+
+      <h3>5. Löschung deiner Daten</h3>
+      <p>Da alle Daten ausschließlich lokal auf deinem Gerät liegen, kannst du sie jederzeit vollständig entfernen, indem du in den Android-Einstellungen die App-Daten von MonoLauncher löschst oder die App deinstallierst.</p>
+
+      <h3>6. Deine Rechte (DSGVO)</h3>
+      <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung sowie Beschwerde bei einer Datenschutzaufsichtsbehörde. Bei Fragen erreichst du uns jederzeit unter support@ajclaritysystems.com.</p>
+    </section>
+
+    <section id="terms-de">
+      <h2>Nutzungsbedingungen</h2>
+      <p class="updated">Stand 2026-12-01</p>
+      <p>MonoLauncher wird als minimalistischer Android-Launcher bereitgestellt. Du kannst jederzeit in den MonoLauncher-Einstellungen oder den Android-Systemeinstellungen zu deinem Standard-Startbildschirm zurückwechseln.</p>
+      <p>MonoLauncher Pro ist eine einmalige Zahlung (Lifetime-Lizenz) über Google Play für dein Google-Konto – ohne wiederkehrendes Abo. Erstattungen richten sich nach den geltenden Google-Play-Richtlinien.</p>
+    </section>
+
+    <section id="imprint-de">
+      <h2>Impressum</h2>
+      <p>AJ Clarity Systems<br>Inhaber: Alexander Jentzsch<br>Mühlbauerweg 15<br>09128 Chemnitz<br>Deutschland</p>
+      <p>E-Mail: support@ajclaritysystems.com<br>Telefon: +49 1523 3947145</p>
+      <p>Kleinunternehmer nach § 19 UStG.</p>
+    </section>
+  </div>
+
+  <div class="lang" data-lang="en" lang="en">
+    <p class="intro">MonoLauncher works 100% offline. Your favorites, usage times, app limits, notes, and calendar events never leave your device.</p>
+    <nav>
+      <a href="#privacy-en">Privacy Policy</a>
+      <a href="#terms-en">Terms of Use</a>
+      <a href="#imprint-en">Imprint</a>
+      <a href="../">← All apps</a>
+    </nav>
+
+    <section id="privacy-en">
+      <h2>Privacy Policy</h2>
+      <p class="updated">As of 2026-12-01</p>
+
+      <h3>1. Controller</h3>
+      <p>AJ Clarity Systems · Owner: Alexander Jentzsch, Mühlbauerweg 15, 09128 Chemnitz, Germany · Email: support@ajclaritysystems.com</p>
+
+      <h3>2. Core Principle: 100% Local on Your Device</h3>
+      <p>MonoLauncher does not operate any backend servers, does not require an account, and does not include any advertising or analytics SDKs. All settings, favorites, quick notes, app limits, and password hashes are stored exclusively on your device in local Android DataStore storage.</p>
+
+      <h3>3. Android Permissions We Use (and Why)</h3>
+      <ul>
+        <li><strong>Query Installed Apps (QUERY_ALL_PACKAGES):</strong> Required because MonoLauncher is an Android Home Screen launcher and must display and launch your installed apps. Your app list is never transmitted.</li>
+        <li><strong>Usage Access (PACKAGE_USAGE_STATS, optional):</strong> Used only when you enable app time limits, the 3-second mindful delay, or the screen-time bar, solely to calculate your daily/weekly usage locally.</li>
+        <li><strong>Display Over Other Apps (SYSTEM_ALERT_WINDOW, optional):</strong> Used only to display the lock screen when a self-configured daily app limit is reached.</li>
+        <li><strong>Read Calendar (READ_CALENDAR, optional):</strong> Used only when you open the built-in calendar preview to display your upcoming 7 days locally. No events are modified or uploaded.</li>
+        <li><strong>Do Not Disturb Access (ACCESS_NOTIFICATION_POLICY, optional):</strong> Used only if you choose to silence notifications during Focus Mode.</li>
+        <li><strong>Set Wallpaper (SET_WALLPAPER, optional):</strong> Used only when you tap the button to apply a theme wallpaper to your home/lock screen.</li>
+      </ul>
+
+      <h3>4. In-App Purchase via Google Play</h3>
+      <p>If you unlock MonoLauncher Pro (one-time purchase, no subscription), payment is processed exclusively by Google Play (Google Ireland Limited). AJ Clarity Systems never receives payment or banking details—only the purchase entitlement confirmation from Google Play.</p>
+
+      <h3>5. Deleting Your Data</h3>
+      <p>Because all data is stored strictly on your device, you can permanently delete everything at any time by clearing MonoLauncher's app storage in Android settings or uninstalling the app.</p>
+
+      <h3>6. Your Rights (GDPR)</h3>
+      <p>You have the right to access, rectify, or delete your data and to lodge a complaint with a supervisory authority. Contact us anytime at support@ajclaritysystems.com.</p>
+    </section>
+
+    <section id="terms-en">
+      <h2>Terms of Use</h2>
+      <p class="updated">As of 2026-12-01</p>
+      <p>MonoLauncher is provided as a minimalist Android home screen launcher. You can switch back to your default home screen at any time via MonoLauncher Settings or Android system settings.</p>
+      <p>MonoLauncher Pro is a one-time payment (lifetime license) via Google Play tied to your Google account—with no recurring subscription. Refunds follow Google Play's standard refund policy.</p>
+    </section>
+
+    <section id="imprint-en">
+      <h2>Imprint</h2>
+      <p>AJ Clarity Systems<br>Owner: Alexander Jentzsch<br>Mühlbauerweg 15<br>09128 Chemnitz<br>Germany</p>
+      <p>Email: support@ajclaritysystems.com<br>Phone: +49 1523 3947145</p>
+      <p>Small business under § 19 UStG (Germany).</p>
+    </section>
+  </div>
+
+  <footer>
+    <p><a href="../">AJ Clarity Systems – Übersicht / Overview</a></p>
+  </footer>
+</main>
+
+<script>
+  document.documentElement.classList.add('js');
+  var blocks = document.querySelectorAll('.lang');
+  var buttons = document.querySelectorAll('.switch button');
+
+  function show(code) {
+    blocks.forEach(function (b) { b.hidden = b.dataset.lang !== code; });
+    buttons.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.set === code));
+    });
+    document.documentElement.lang = code;
+    try { localStorage.setItem('legal-lang', code); } catch (e) {}
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () { show(b.dataset.set); });
+  });
+
+  var saved = null;
+  try { saved = localStorage.getItem('legal-lang'); } catch (e) {}
+  var browser = (navigator.language || 'de').slice(0, 2);
+  show(saved === 'en' || saved === 'de' ? saved : browser === 'en' ? 'en' : 'de');
+</script>
+</body>
+</html>
