@@ -115,7 +115,34 @@
     line-height: 1.2;
     margin: 0 0 4px;
   }
-  .subtitle { color: var(--soft); margin: 0; font-size: 0.92rem; }
+  .wordmark {
+    font-size: 1.7rem;
+    line-height: 1.15;
+    margin: 0 0 5px;
+    letter-spacing: -0.025em;
+  }
+  .wm-aj {
+    color: var(--accent);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .wm-clarity {
+    color: var(--text);
+    font-weight: 700;
+  }
+  .wm-systems {
+    color: var(--soft);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  .subtitle {
+    color: var(--soft);
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
 
   .switch {
     display: inline-flex;
@@ -339,7 +366,7 @@
       <div class="header-brand">
         <img class="brand-logo" src="favicon.svg" alt="AJ Clarity Systems Logo" width="56" height="56">
         <div>
-          <h1>AJ Clarity Systems</h1>
+          <h1 class="wordmark"><span class="wm-aj">AJ</span> <span class="wm-clarity">Clarity</span> <span class="wm-systems">Systems</span></h1>
           <p class="subtitle">Apps · Impressum · Datenschutz</p>
         </div>
       </div>
