@@ -231,16 +231,16 @@
 
   .app-grid {
     display: grid;
-    gap: 14px;
+    gap: 18px;
     margin-top: 16px;
   }
 
   .app-card {
     display: flex;
-    align-items: center;
-    gap: 18px;
-    padding: 18px 20px;
-    border-radius: 16px;
+    flex-direction: column;
+    gap: 14px;
+    padding: 22px 24px;
+    border-radius: 18px;
     border: 1px solid var(--line);
     background: var(--surface);
     box-shadow: var(--shadow);
@@ -252,10 +252,16 @@
     border-color: var(--accent);
   }
 
+  .app-top {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
   .app-icon {
-    width: 68px;
-    height: 68px;
-    border-radius: 17px;
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
     object-fit: cover;
     flex-shrink: 0;
     border: 1px solid var(--line);
@@ -276,9 +282,9 @@
     margin-bottom: 3px;
   }
   .app-name {
-    font-size: 1.08rem;
+    font-size: 1.15rem;
     font-weight: 700;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
     color: var(--text);
   }
   .app-badge {
@@ -293,22 +299,89 @@
   }
 
   .app-tagline {
-    margin: 0 0 8px;
-    color: var(--soft);
-    font-size: 0.94rem;
-    line-height: 1.45;
+    margin: 0;
+    color: var(--accent);
+    font-size: 0.92rem;
+    font-weight: 500;
+    line-height: 1.4;
   }
 
-  .app-link {
+  .app-desc {
+    margin: 0;
+    color: var(--soft);
+    font-size: 0.94rem;
+    line-height: 1.6;
+  }
+
+  .app-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .app-tag {
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--line);
+  }
+
+  .app-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+  .app-btn {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    font-size: 0.9rem;
+    gap: 5px;
+    font-size: 0.84rem;
     font-weight: 600;
-    color: var(--accent);
+    padding: 6px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--text);
     text-decoration: none;
+    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
   }
-  .app-link:hover { text-decoration: underline; }
+  .app-btn:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .app-btn-primary {
+    margin-left: auto;
+    border-color: transparent;
+    background: transparent;
+    color: var(--accent);
+    padding-left: 6px;
+    padding-right: 4px;
+  }
+  .app-btn-primary:hover {
+    background: transparent;
+    border-color: transparent;
+    text-decoration: underline;
+  }
+
+  .about-card {
+    margin-top: 22px;
+    padding: 20px 24px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+  .about-card h2 {
+    font-size: 1.05rem;
+    margin: 0 0 8px;
+  }
+  .about-card .app-desc { margin-bottom: 14px; }
 
   .doc-section {
     margin-top: 28px;
@@ -348,9 +421,10 @@
 
   @media (max-width: 520px) {
     header { padding-top: 28px; }
-    .app-card { padding: 14px 15px; gap: 14px; align-items: flex-start; }
-    .app-icon { width: 56px; height: 56px; border-radius: 14px; }
-    .doc-section { padding: 18px 18px; }
+    .app-card { padding: 16px 16px; }
+    .app-icon { width: 54px; height: 54px; border-radius: 14px; }
+    .app-btn-primary { margin-left: 0; }
+    .doc-section, .about-card { padding: 18px 18px; }
   }
 
   /* Ohne JavaScript sind BEIDE Sprachen sichtbar. Das ist unschoen, aber
@@ -394,36 +468,75 @@
       <h2>Unsere Apps</h2>
       <div class="app-grid">
         <article class="app-card">
-          <img class="app-icon" src="icons/grato.png" alt="Grato Journal App-Icon" width="68" height="68">
-          <div class="app-info">
-            <div class="app-head">
-              <strong class="app-name">Grato Journal</strong>
-              <span class="app-badge">Android</span>
+          <div class="app-top">
+            <img class="app-icon" src="icons/grato.png" alt="Grato Journal App-Icon" width="64" height="64">
+            <div class="app-info">
+              <div class="app-head">
+                <strong class="app-name">Grato Journal</strong>
+                <span class="app-badge">Android</span>
+              </div>
+              <p class="app-tagline">Dankbarkeits- und Manifestationsjournal</p>
             </div>
-            <p class="app-tagline">Dankbarkeits- und Manifestationsjournal</p>
-            <a class="app-link" href="grato/">Datenschutz und Nutzungsbedingungen →</a>
+          </div>
+          <p class="app-desc">Dein ruhiger Ort für tägliche Dankbarkeit, Stimmungstracking, kleine Reflexions-Challenges und ein persönliches Vision Board. Alles bleibt privat auf deinem Handy – auf Wunsch geschützt per PIN oder Fingerabdruck.</p>
+          <div class="app-tags">
+            <span class="app-tag">Stimmung &amp; Dankbarkeit</span>
+            <span class="app-tag">Vision Board &amp; Affirmationen</span>
+            <span class="app-tag">PIN / Fingerabdruck</span>
+            <span class="app-tag">100 % offline</span>
+          </div>
+          <div class="app-actions">
+            <a class="app-btn" href="grato/#privacy-de">Datenschutz</a>
+            <a class="app-btn" href="grato/#terms-de">Nutzungsbedingungen</a>
+            <a class="app-btn app-btn-primary" href="grato/">Alle Details →</a>
           </div>
         </article>
         <article class="app-card">
-          <img class="app-icon" src="icons/leafmate.png" alt="Leafmate App-Icon" width="68" height="68">
-          <div class="app-info">
-            <div class="app-head">
-              <strong class="app-name">Leafmate</strong>
-              <span class="app-badge">Android</span>
+          <div class="app-top">
+            <img class="app-icon" src="icons/leafmate.png" alt="Leafmate App-Icon" width="64" height="64">
+            <div class="app-info">
+              <div class="app-head">
+                <strong class="app-name">Leafmate</strong>
+                <span class="app-badge">Android</span>
+              </div>
+              <p class="app-tagline">Gießplan und Pflegeratgeber für Zimmerpflanzen</p>
             </div>
-            <p class="app-tagline">Gießplan und Pflegeratgeber für Zimmerpflanzen</p>
-            <a class="app-link" href="leafmate/">Datenschutz und Nutzungsbedingungen →</a>
+          </div>
+          <p class="app-desc">Behalte alle deine Zimmerpflanzen mühelos im Blick: mit intelligenten Gieß-Erinnerungen, praktischen Pflegetipps, Foto-Tagebuch und lokalen Sicherungsdateien. Ganz ohne Konto und ohne Abo.</p>
+          <div class="app-tags">
+            <span class="app-tag">Gieß-Erinnerungen</span>
+            <span class="app-tag">Pflegeratgeber &amp; Tagebuch</span>
+            <span class="app-tag">Einmalkauf statt Abo</span>
+            <span class="app-tag">100 % offline</span>
+          </div>
+          <div class="app-actions">
+            <a class="app-btn" href="leafmate/#privacy-de">Datenschutz</a>
+            <a class="app-btn" href="leafmate/#terms-de">Nutzungsbedingungen</a>
+            <a class="app-btn app-btn-primary" href="leafmate/">Alle Details →</a>
           </div>
         </article>
         <article class="app-card">
-          <img class="app-icon" src="icons/monolauncher.png" alt="MonoLauncher App-Icon" width="68" height="68">
-          <div class="app-info">
-            <div class="app-head">
-              <strong class="app-name">MonoLauncher</strong>
-              <span class="app-badge">Android</span>
+          <div class="app-top">
+            <img class="app-icon" src="icons/monolauncher.png" alt="MonoLauncher App-Icon" width="64" height="64">
+            <div class="app-info">
+              <div class="app-head">
+                <strong class="app-name">MonoLauncher</strong>
+                <span class="app-badge">Android</span>
+              </div>
+              <p class="app-tagline">Minimalistischer Android-Launcher für Fokus &amp; Ruhe</p>
             </div>
-            <p class="app-tagline">Minimalistischer Android-Launcher für Fokus &amp; Ruhe</p>
-            <a class="app-link" href="monolauncher/">Datenschutz und Nutzungsbedingungen →</a>
+          </div>
+          <p class="app-desc">Verwandelt deinen Android-Startbildschirm in eine ruhige, ablenkungsfreie Oberfläche. Mit optionalen App-Zeitlimits, 3-Sekunden-Achtsamkeitspause, Fokus-Modus, Kurznotizen und Kalendervorschau – komplett lokal.</p>
+          <div class="app-tags">
+            <span class="app-tag">Ablenkungsfreier Startbildschirm</span>
+            <span class="app-tag">App-Limits &amp; 3-Sek.-Pause</span>
+            <span class="app-tag">Fokus-Modus &amp; Notizen</span>
+            <span class="app-tag">Einmalkauf statt Abo</span>
+          </div>
+          <div class="app-actions">
+            <a class="app-btn" href="monolauncher/#privacy-de">Datenschutz</a>
+            <a class="app-btn" href="monolauncher/#terms-de">Nutzungsbedingungen</a>
+            <a class="app-btn app-btn-primary" href="monolauncher/">Alle Details →</a>
           </div>
         </article>
       </div>
@@ -460,36 +573,75 @@
       <h2>Our apps</h2>
       <div class="app-grid">
         <article class="app-card">
-          <img class="app-icon" src="icons/grato.png" alt="Grato Journal App-Icon" width="68" height="68">
-          <div class="app-info">
-            <div class="app-head">
-              <strong class="app-name">Grato Journal</strong>
-              <span class="app-badge">Android</span>
+          <div class="app-top">
+            <img class="app-icon" src="icons/grato.png" alt="Grato Journal App-Icon" width="64" height="64">
+            <div class="app-info">
+              <div class="app-head">
+                <strong class="app-name">Grato Journal</strong>
+                <span class="app-badge">Android</span>
+              </div>
+              <p class="app-tagline">Gratitude and manifestation journal</p>
             </div>
-            <p class="app-tagline">Gratitude and manifestation journal</p>
-            <a class="app-link" href="grato/">Privacy and terms →</a>
+          </div>
+          <p class="app-desc">Your calm space for daily gratitude, mood tracking, short reflection challenges, and a personal vision board. Everything stays private on your phone—optionally protected with a PIN or fingerprint.</p>
+          <div class="app-tags">
+            <span class="app-tag">Mood &amp; gratitude</span>
+            <span class="app-tag">Vision board &amp; affirmations</span>
+            <span class="app-tag">PIN / fingerprint lock</span>
+            <span class="app-tag">100% offline</span>
+          </div>
+          <div class="app-actions">
+            <a class="app-btn" href="grato/#privacy-en">Privacy</a>
+            <a class="app-btn" href="grato/#terms-en">Terms of use</a>
+            <a class="app-btn app-btn-primary" href="grato/">All details →</a>
           </div>
         </article>
         <article class="app-card">
-          <img class="app-icon" src="icons/leafmate.png" alt="Leafmate App-Icon" width="68" height="68">
-          <div class="app-info">
-            <div class="app-head">
-              <strong class="app-name">Leafmate</strong>
-              <span class="app-badge">Android</span>
+          <div class="app-top">
+            <img class="app-icon" src="icons/leafmate.png" alt="Leafmate App-Icon" width="64" height="64">
+            <div class="app-info">
+              <div class="app-head">
+                <strong class="app-name">Leafmate</strong>
+                <span class="app-badge">Android</span>
+              </div>
+              <p class="app-tagline">Watering planner and care guide for houseplants</p>
             </div>
-            <p class="app-tagline">Watering planner and care guide for houseplants</p>
-            <a class="app-link" href="leafmate/">Privacy and terms →</a>
+          </div>
+          <p class="app-desc">Keep track of all your houseplants effortlessly with smart watering reminders, practical care guides, a photo diary, and local backup files. No account and no subscription required.</p>
+          <div class="app-tags">
+            <span class="app-tag">Watering reminders</span>
+            <span class="app-tag">Care guide &amp; diary</span>
+            <span class="app-tag">One-time purchase</span>
+            <span class="app-tag">100% offline</span>
+          </div>
+          <div class="app-actions">
+            <a class="app-btn" href="leafmate/#privacy-en">Privacy</a>
+            <a class="app-btn" href="leafmate/#terms-en">Terms of use</a>
+            <a class="app-btn app-btn-primary" href="leafmate/">All details →</a>
           </div>
         </article>
         <article class="app-card">
-          <img class="app-icon" src="icons/monolauncher.png" alt="MonoLauncher App-Icon" width="68" height="68">
-          <div class="app-info">
-            <div class="app-head">
-              <strong class="app-name">MonoLauncher</strong>
-              <span class="app-badge">Android</span>
+          <div class="app-top">
+            <img class="app-icon" src="icons/monolauncher.png" alt="MonoLauncher App-Icon" width="64" height="64">
+            <div class="app-info">
+              <div class="app-head">
+                <strong class="app-name">MonoLauncher</strong>
+                <span class="app-badge">Android</span>
+              </div>
+              <p class="app-tagline">Minimalist Android home screen for focus &amp; calm</p>
             </div>
-            <p class="app-tagline">Minimalist Android home screen for focus &amp; calm</p>
-            <a class="app-link" href="monolauncher/">Privacy and terms →</a>
+          </div>
+          <p class="app-desc">Turns your Android home screen into a calm, distraction-free workspace. Includes optional app time limits, a 3-second mindful pause, Focus Mode, quick notes, and a calendar preview—100% local.</p>
+          <div class="app-tags">
+            <span class="app-tag">Distraction-free home screen</span>
+            <span class="app-tag">App limits &amp; 3-sec pause</span>
+            <span class="app-tag">Focus Mode &amp; notes</span>
+            <span class="app-tag">One-time purchase</span>
+          </div>
+          <div class="app-actions">
+            <a class="app-btn" href="monolauncher/#privacy-en">Privacy</a>
+            <a class="app-btn" href="monolauncher/#terms-en">Terms of use</a>
+            <a class="app-btn app-btn-primary" href="monolauncher/">All details →</a>
           </div>
         </article>
       </div>
