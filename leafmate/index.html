@@ -642,12 +642,55 @@
     border-radius: 4px;
   }
 
-  footer {
-    margin-top: 56px;
-    padding-top: 20px;
+  .imprint-footer {
+    margin-top: 44px;
+    padding-top: 18px;
     border-top: 1px solid var(--line);
-    color: var(--soft);
+  }
+  .imprint-summary {
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--soft);
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.15s ease;
+  }
+  .imprint-summary::-webkit-details-marker { display: none; }
+  .imprint-summary:hover { color: var(--accent); }
+  .imprint-summary::after {
+    content: "▾";
+    font-size: 0.78rem;
+    display: inline-block;
+    transition: transform 0.18s ease;
+  }
+  .imprint-footer[open] > .imprint-summary::after {
+    transform: rotate(180deg);
+  }
+  .imprint-body {
+    margin-top: 14px;
+    padding: 20px 22px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    font-size: 0.9rem;
+    color: var(--soft);
+  }
+  .imprint-body h3 {
+    font-size: 0.9rem;
+    color: var(--text);
+    margin: 16px 0 3px;
+  }
+  .imprint-body h3:first-of-type { margin-top: 0; }
+  .imprint-body > :last-child { margin-bottom: 0; }
+
+  footer {
+    margin-top: 20px;
+    color: var(--soft);
+    font-size: 0.82rem;
   }
 
   @media (max-width: 640px) {

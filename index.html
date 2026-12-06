@@ -642,12 +642,55 @@
     border-radius: 4px;
   }
 
-  footer {
-    margin-top: 56px;
-    padding-top: 20px;
+  .imprint-footer {
+    margin-top: 44px;
+    padding-top: 18px;
     border-top: 1px solid var(--line);
-    color: var(--soft);
+  }
+  .imprint-summary {
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--soft);
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.15s ease;
+  }
+  .imprint-summary::-webkit-details-marker { display: none; }
+  .imprint-summary:hover { color: var(--accent); }
+  .imprint-summary::after {
+    content: "▾";
+    font-size: 0.78rem;
+    display: inline-block;
+    transition: transform 0.18s ease;
+  }
+  .imprint-footer[open] > .imprint-summary::after {
+    transform: rotate(180deg);
+  }
+  .imprint-body {
+    margin-top: 14px;
+    padding: 20px 22px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    font-size: 0.9rem;
+    color: var(--soft);
+  }
+  .imprint-body h3 {
+    font-size: 0.9rem;
+    color: var(--text);
+    margin: 16px 0 3px;
+  }
+  .imprint-body h3:first-of-type { margin-top: 0; }
+  .imprint-body > :last-child { margin-bottom: 0; }
+
+  footer {
+    margin-top: 20px;
+    color: var(--soft);
+    font-size: 0.82rem;
   }
 
   @media (max-width: 640px) {
@@ -696,11 +739,6 @@
         <span class="trust-pill">Keine Werbung</span>
       </div>
     </div>
-    <nav>
-        <a href="#apps-de">Unsere Apps</a>
-        <a href="#contact-de">Kontakt</a>
-        <a href="#imprint-de">Impressum</a>
-    </nav>
     <div class="principles-grid">
       <div class="principle-card">
         <div class="principle-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
@@ -808,12 +846,11 @@
       <a class="play-btn" href="mailto:support@ajclaritysystems.com"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>E-Mail schreiben</a>
     </section>
 
-    <details id="imprint-de" class="doc-section legal-toggle">
-      <summary class="toggle-summary">
-        <span class="toggle-heading">Impressum</span>
-        <span class="toggle-hint">Anzeigen</span>
+    <details id="imprint-de" class="imprint-footer">
+      <summary class="imprint-summary">
+        <span>Impressum</span>
       </summary>
-      <div class="toggle-body">
+      <div class="imprint-body">
         <p class="updated">Stand 2026-08-30</p>
       <h3>Anbieter und Verantwortlicher</h3>
       <p>AJ Clarity Systems<br>Inhaber: Alexander Jentzsch<br>Mühlbauerweg 15<br>09128 Chemnitz<br>Deutschland</p>
@@ -836,11 +873,6 @@
         <span class="trust-pill">No Ads</span>
       </div>
     </div>
-    <nav>
-        <a href="#apps-en">Our apps</a>
-        <a href="#contact-en">Contact</a>
-        <a href="#imprint-en">Imprint</a>
-    </nav>
     <div class="principles-grid">
       <div class="principle-card">
         <div class="principle-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
@@ -948,12 +980,11 @@
       <a class="play-btn" href="mailto:support@ajclaritysystems.com"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Send email</a>
     </section>
 
-    <details id="imprint-en" class="doc-section legal-toggle">
-      <summary class="toggle-summary">
-        <span class="toggle-heading">Imprint</span>
-        <span class="toggle-hint">Show</span>
+    <details id="imprint-en" class="imprint-footer">
+      <summary class="imprint-summary">
+        <span>Imprint</span>
       </summary>
-      <div class="toggle-body">
+      <div class="imprint-body">
         <p class="updated">As of 2026-08-30</p>
       <h3>Responsible for the content</h3>
       <p>AJ Clarity Systems<br>Owner: Alexander Jentzsch<br>Mühlbauerweg 15<br>09128 Chemnitz<br>Deutschland</p>
