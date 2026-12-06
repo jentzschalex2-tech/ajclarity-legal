@@ -236,6 +236,7 @@
   }
 
   .app-card {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -244,6 +245,7 @@
     border: 1px solid var(--line);
     background: var(--surface);
     box-shadow: var(--shadow);
+    cursor: pointer;
     transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
   }
   .app-card:hover {
@@ -251,6 +253,24 @@
     box-shadow: var(--shadow-hover);
     border-color: var(--accent);
   }
+  .app-card:focus-within {
+    border-color: var(--accent);
+  }
+
+  .app-name-link {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .app-name-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+  }
+  .app-card:hover .app-name-link { color: var(--accent); }
 
   .app-top {
     display: flex;
@@ -337,6 +357,8 @@
     border-top: 1px solid var(--line);
   }
   .app-btn {
+    position: relative;
+    z-index: 1;
     display: inline-flex;
     align-items: center;
     gap: 5px;
