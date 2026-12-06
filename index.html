@@ -549,6 +549,81 @@
   }
   .doc-section > :last-child { margin-bottom: 0; }
 
+  .legal-toggle { padding: 0; overflow: hidden; }
+  .toggle-summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 20px 24px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s ease;
+  }
+  .toggle-summary::-webkit-details-marker { display: none; }
+  .toggle-summary:hover { background: var(--card); }
+  .toggle-heading {
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--text);
+  }
+  .toggle-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--accent);
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+  }
+  .toggle-hint::after {
+    content: "▾";
+    display: inline-block;
+    transition: transform 0.18s ease;
+  }
+  details[open] > summary .toggle-hint::after {
+    transform: rotate(180deg);
+  }
+  .toggle-body {
+    padding: 4px 24px 24px;
+    border-top: 1px solid var(--line);
+  }
+  .toggle-body > :last-child { margin-bottom: 0; }
+
+  .inline-toggle {
+    margin: 18px 0 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+    overflow: hidden;
+  }
+  .inline-toggle summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 15px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .inline-toggle summary::-webkit-details-marker { display: none; }
+  .inline-toggle-title {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .inline-toggle-body {
+    padding: 12px 15px 14px;
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .inline-toggle-body > :last-child { margin-bottom: 0; }
+
   .draft {
     max-width: 48rem;
     margin: 24px auto 0;
@@ -733,9 +808,13 @@
       <a class="play-btn" href="mailto:support@ajclaritysystems.com"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>E-Mail schreiben</a>
     </section>
 
-    <section id="imprint-de" class="doc-section">
-      <h2>Impressum</h2>
-      <p class="updated">Stand 2026-08-30</p>
+    <details id="imprint-de" class="doc-section legal-toggle">
+      <summary class="toggle-summary">
+        <span class="toggle-heading">Impressum</span>
+        <span class="toggle-hint">Anzeigen</span>
+      </summary>
+      <div class="toggle-body">
+        <p class="updated">Stand 2026-08-30</p>
       <h3>Anbieter und Verantwortlicher</h3>
       <p>AJ Clarity Systems<br>Inhaber: Alexander Jentzsch<br>Mühlbauerweg 15<br>09128 Chemnitz<br>Deutschland</p>
       <h3>Kontakt</h3>
@@ -744,7 +823,8 @@
       <p>Nicht vorhanden (Kleinunternehmer nach § 19 UStG).</p>
       <h3>Online-Streitbeilegung</h3>
       <p>Wir sind nicht verpflichtet und nicht bereit, an einem Streitbeilegungs- verfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
-    </section>
+      </div>
+    </details>
   </div>
 
   <div class="lang" data-lang="en" lang="en">
@@ -868,9 +948,13 @@
       <a class="play-btn" href="mailto:support@ajclaritysystems.com"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Send email</a>
     </section>
 
-    <section id="imprint-en" class="doc-section">
-      <h2>Imprint</h2>
-      <p class="updated">As of 2026-08-30</p>
+    <details id="imprint-en" class="doc-section legal-toggle">
+      <summary class="toggle-summary">
+        <span class="toggle-heading">Imprint</span>
+        <span class="toggle-hint">Show</span>
+      </summary>
+      <div class="toggle-body">
+        <p class="updated">As of 2026-08-30</p>
       <h3>Responsible for the content</h3>
       <p>AJ Clarity Systems<br>Owner: Alexander Jentzsch<br>Mühlbauerweg 15<br>09128 Chemnitz<br>Deutschland</p>
       <h3>Contact</h3>
@@ -879,7 +963,8 @@
       <p>Not applicable (small business under § 19 UStG).</p>
       <h3>Online dispute resolution</h3>
       <p>We are neither obliged nor willing to take part in dispute resolution proceedings before a consumer arbitration board.</p>
-    </section>
+      </div>
+    </details>
   </div>
 
   <footer>
@@ -915,6 +1000,25 @@
   try { saved = localStorage.getItem('legal-lang'); } catch (e) {}
   var browser = (navigator.language || 'de').slice(0, 2);
   show(saved === 'en' || saved === 'de' ? saved : browser === 'en' ? 'en' : 'de');
+
+  // Wenn ueber einen Link (#imprint-de / #imprint-en) auf das Impressum
+  // gesprungen wird, automatisch aufklappen (1-Klick-Erreichbarkeit).
+  function openTargetDetails(hash) {
+    if (!hash || hash.length < 2) return;
+    var el = document.getElementById(hash.slice(1));
+    if (el && el.tagName === 'DETAILS') {
+      el.open = true;
+    }
+  }
+  openTargetDetails(window.location.hash);
+  window.addEventListener('hashchange', function () {
+    openTargetDetails(window.location.hash);
+  });
+  document.querySelectorAll('a[href^="#imprint-"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      openTargetDetails(a.getAttribute('href'));
+    });
+  });
 </script>
 </body>
 </html>

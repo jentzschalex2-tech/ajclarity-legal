@@ -549,6 +549,81 @@
   }
   .doc-section > :last-child { margin-bottom: 0; }
 
+  .legal-toggle { padding: 0; overflow: hidden; }
+  .toggle-summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 20px 24px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s ease;
+  }
+  .toggle-summary::-webkit-details-marker { display: none; }
+  .toggle-summary:hover { background: var(--card); }
+  .toggle-heading {
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--text);
+  }
+  .toggle-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--accent);
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+  }
+  .toggle-hint::after {
+    content: "▾";
+    display: inline-block;
+    transition: transform 0.18s ease;
+  }
+  details[open] > summary .toggle-hint::after {
+    transform: rotate(180deg);
+  }
+  .toggle-body {
+    padding: 4px 24px 24px;
+    border-top: 1px solid var(--line);
+  }
+  .toggle-body > :last-child { margin-bottom: 0; }
+
+  .inline-toggle {
+    margin: 18px 0 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+    overflow: hidden;
+  }
+  .inline-toggle summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 15px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .inline-toggle summary::-webkit-details-marker { display: none; }
+  .inline-toggle-title {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .inline-toggle-body {
+    padding: 12px 15px 14px;
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .inline-toggle-body > :last-child { margin-bottom: 0; }
+
   .draft {
     max-width: 48rem;
     margin: 24px auto 0;
@@ -641,8 +716,12 @@
     <section id="privacy-de" class="doc-section">
       <h2>Datenschutzerklärung</h2>
       <p class="updated">Stand 2026-12-01</p>
-      <h3>1. Verantwortlicher</h3>
-      <p>AJ Clarity Systems · Inhaber: Alexander Jentzsch, Mühlbauerweg 15, 09128 Chemnitz, Deutschland · E-Mail: support@ajclaritysystems.com</p>
+      <details class="inline-toggle">
+        <summary><span class="inline-toggle-title">1. Verantwortlicher</span><span class="toggle-hint">Anschrift anzeigen</span></summary>
+        <div class="inline-toggle-body">
+          <p>AJ Clarity Systems · Inhaber: Alexander Jentzsch, Mühlbauerweg 15, 09128 Chemnitz, Deutschland · E-Mail: support@ajclaritysystems.com</p>
+        </div>
+      </details>
       <h3>2. Grundsatz: 100 % lokal auf deinem Gerät</h3>
       <p>MonoLauncher betreibt keine eigenen Server, erstellt kein Nutzerkonto und verwendet keine Werbe- oder Tracking-SDKs (kein Google Analytics, kein Meta SDK, kein Crash-Tracking an Dritte). Alle Einstellungen, Favoriten, Notizen, App-Limits und Passwort-Hashes werden ausschließlich lokal im geschützten App-Speicher (Android DataStore) gespeichert.</p>
       <h3>3. Welche Android-Berechtigungen genutzt werden (und warum)</h3>
@@ -698,8 +777,12 @@
     <section id="privacy-en" class="doc-section">
       <h2>Privacy Policy</h2>
       <p class="updated">As of 2026-12-01</p>
-      <h3>1. Controller</h3>
-      <p>AJ Clarity Systems · Owner: Alexander Jentzsch, Mühlbauerweg 15, 09128 Chemnitz, Germany · Email: support@ajclaritysystems.com</p>
+      <details class="inline-toggle">
+        <summary><span class="inline-toggle-title">1. Controller</span><span class="toggle-hint">Show address</span></summary>
+        <div class="inline-toggle-body">
+          <p>AJ Clarity Systems · Owner: Alexander Jentzsch, Mühlbauerweg 15, 09128 Chemnitz, Germany · Email: support@ajclaritysystems.com</p>
+        </div>
+      </details>
       <h3>2. Core Principle: 100% Local on Your Device</h3>
       <p>MonoLauncher does not operate any backend servers, does not require an account, and does not include any advertising or analytics SDKs. All settings, favorites, quick notes, app limits, and password hashes are stored exclusively on your device in local Android DataStore storage.</p>
       <h3>3. Android Permissions We Use (and Why)</h3>
@@ -760,6 +843,25 @@
   try { saved = localStorage.getItem('legal-lang'); } catch (e) {}
   var browser = (navigator.language || 'de').slice(0, 2);
   show(saved === 'en' || saved === 'de' ? saved : browser === 'en' ? 'en' : 'de');
+
+  // Wenn ueber einen Link (#imprint-de / #imprint-en) auf das Impressum
+  // gesprungen wird, automatisch aufklappen (1-Klick-Erreichbarkeit).
+  function openTargetDetails(hash) {
+    if (!hash || hash.length < 2) return;
+    var el = document.getElementById(hash.slice(1));
+    if (el && el.tagName === 'DETAILS') {
+      el.open = true;
+    }
+  }
+  openTargetDetails(window.location.hash);
+  window.addEventListener('hashchange', function () {
+    openTargetDetails(window.location.hash);
+  });
+  document.querySelectorAll('a[href^="#imprint-"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      openTargetDetails(a.getAttribute('href'));
+    });
+  });
 </script>
 </body>
 </html>
