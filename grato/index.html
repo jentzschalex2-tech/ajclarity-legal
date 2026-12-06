@@ -18,7 +18,9 @@
     --soft: #566653;
     --line: #dfe6dc;
     --accent: #3d6b46;
+    --accent-hover: #2f5737;
     --accent-soft: #eaf2eb;
+    --glow: rgba(61, 107, 70, 0.10);
     --shadow: 0 2px 10px rgba(26, 35, 24, 0.05);
     --shadow-hover: 0 8px 24px rgba(26, 35, 24, 0.09);
     --warn-bg: #fdf3e7;
@@ -34,7 +36,9 @@
       --soft: #9eb098;
       --line: #2b3525;
       --accent: #8fc39a;
+      --accent-hover: #a5d4af;
       --accent-soft: #212e22;
+      --glow: rgba(143, 195, 154, 0.11);
       --shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
       --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.38);
       --warn-bg: #2d2113;
@@ -48,10 +52,30 @@
   body {
     margin: 0;
     padding: 0 20px 80px;
-    background: var(--bg);
+    background-color: var(--bg);
+    background-image: radial-gradient(ellipse 85% 420px at 50% -120px, var(--glow), transparent 72%);
+    background-repeat: no-repeat;
     color: var(--text);
     font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     -webkit-text-size-adjust: 100%;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  header, .principles-grid, .app-card, .support-card, .about-card, .doc-section {
+    animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .principles-grid { animation-delay: 0.05s; }
+  .app-card:nth-child(1) { animation-delay: 0.08s; }
+  .app-card:nth-child(2) { animation-delay: 0.13s; }
+  .app-card:nth-child(3) { animation-delay: 0.18s; }
+  .support-card { animation-delay: 0.2s; }
+  @media (prefers-reduced-motion: reduce) {
+    header, .principles-grid, .app-card, .support-card, .about-card, .doc-section {
+      animation: none;
+    }
   }
 
   a { color: var(--accent); }
@@ -391,6 +415,107 @@
     text-decoration: underline;
   }
 
+  .play-btn {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+    text-decoration: none;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  }
+  .play-btn:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+    transform: translateY(-1px);
+  }
+  .play-btn svg { width: 13px; height: 13px; flex-shrink: 0; fill: currentColor; }
+
+  .play-soon {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px dashed var(--line);
+    background: var(--card);
+    color: var(--soft);
+  }
+
+  .principles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 22px;
+  }
+  .principle-card {
+    padding: 16px 17px;
+    border-radius: 15px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+  .principle-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+  .principle-icon svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .principle-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    margin: 0 0 4px;
+    color: var(--text);
+  }
+  .principle-text {
+    font-size: 0.84rem;
+    line-height: 1.48;
+    margin: 0;
+    color: var(--soft);
+  }
+
+  .support-card {
+    margin-top: 28px;
+    padding: 22px 24px;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    background: linear-gradient(135deg, var(--surface) 0%, var(--accent-soft) 100%);
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .support-copy { flex: 1; min-width: 220px; }
+  .support-copy h2 { font-size: 1.12rem; margin: 0 0 4px; }
+  .support-copy p { margin: 0; color: var(--soft); font-size: 0.92rem; }
+
   .about-card {
     margin-top: 22px;
     padding: 20px 24px;
@@ -404,6 +529,15 @@
     margin: 0 0 8px;
   }
   .about-card .app-desc { margin-bottom: 14px; }
+  .about-footer {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
 
   .doc-section {
     margin-top: 28px;
@@ -441,11 +575,16 @@
     font-size: 0.85rem;
   }
 
+  @media (max-width: 640px) {
+    .principles-grid { grid-template-columns: 1fr; }
+  }
+
   @media (max-width: 520px) {
     header { padding-top: 28px; }
     .app-card { padding: 16px 16px; }
     .app-icon { width: 54px; height: 54px; border-radius: 14px; }
     .app-btn-primary { margin-left: 0; }
+    .support-card { padding: 18px 18px; }
     .doc-section, .about-card { padding: 18px 18px; }
   }
 
@@ -492,6 +631,9 @@
         <span class="app-tag">Vision Board &amp; Affirmationen</span>
         <span class="app-tag">PIN / Fingerabdruck</span>
         <span class="app-tag">100 % offline</span>
+      </div>
+      <div class="about-footer">
+        <a class="play-btn" href="https://play.google.com/store/apps/details?id=de.gratojournal.app" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 3.6c-.3.3-.5.8-.5 1.4v14c0 .6.2 1.1.5 1.4l.1.1 7.9-7.9v-.2L4.6 3.5l-.1.1zm10.6 10.6-2.6-2.6v-.2l2.6-2.6.1.1 3.1 1.8c.9.5.9 1.3 0 1.8l-3.1 1.8-.1-.1zM15.1 14.3 12.4 11.6 4.6 19.4c.3.3.8.3 1.4 0l9.1-5.1zm0-4.6L6 4.6c-.6-.3-1.1-.3-1.4 0l7.8 7.8 2.7-2.7z"/></svg>Bei Google Play</a>
       </div>
     </section>
 
@@ -581,6 +723,9 @@
         <span class="app-tag">Vision board &amp; affirmations</span>
         <span class="app-tag">PIN / fingerprint lock</span>
         <span class="app-tag">100% offline</span>
+      </div>
+      <div class="about-footer">
+        <a class="play-btn" href="https://play.google.com/store/apps/details?id=de.gratojournal.app" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 3.6c-.3.3-.5.8-.5 1.4v14c0 .6.2 1.1.5 1.4l.1.1 7.9-7.9v-.2L4.6 3.5l-.1.1zm10.6 10.6-2.6-2.6v-.2l2.6-2.6.1.1 3.1 1.8c.9.5.9 1.3 0 1.8l-3.1 1.8-.1-.1zM15.1 14.3 12.4 11.6 4.6 19.4c.3.3.8.3 1.4 0l9.1-5.1zm0-4.6L6 4.6c-.6-.3-1.1-.3-1.4 0l7.8 7.8 2.7-2.7z"/></svg>Get on Google Play</a>
       </div>
     </section>
 
