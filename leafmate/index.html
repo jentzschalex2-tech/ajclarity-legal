@@ -5,29 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leafmate – Datenschutz und Nutzungsbedingungen</title>
 <meta name="description" content="Datenschutzerklärung und Nutzungsbedingungen der App Leafmate.">
+<link rel="icon" type="image/png" href="../icons/leafmate.png">
 <!-- Diese Seite wird erzeugt. Nicht von Hand aendern - sonst laeuft sie mit
      der App auseinander. Quelle: legal.ts, Werkzeug: npm run legal -->
 <style>
   :root {
     color-scheme: light dark;
-    --bg: #ffffff;
-    --card: #f6f7f5;
-    --text: #1c2419;
-    --soft: #5a6a56;
-    --line: #e1e8dd;
+    --bg: #f8faf7;
+    --surface: #ffffff;
+    --card: #f2f5f0;
+    --text: #1a2318;
+    --soft: #566653;
+    --line: #dfe6dc;
     --accent: #3d6b46;
+    --accent-soft: #eaf2eb;
+    --shadow: 0 2px 10px rgba(26, 35, 24, 0.05);
+    --shadow-hover: 0 8px 24px rgba(26, 35, 24, 0.09);
     --warn-bg: #fdf3e7;
     --warn-line: #c9772a;
     --warn-text: #7a4512;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #14180f;
-      --card: #1d2318;
-      --text: #e8eee4;
-      --soft: #9fb098;
-      --line: #2d3626;
+      --bg: #12160f;
+      --surface: #191f15;
+      --card: #21281c;
+      --text: #e9efe6;
+      --soft: #9eb098;
+      --line: #2b3525;
       --accent: #8fc39a;
+      --accent-soft: #212e22;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.38);
       --warn-bg: #2d2113;
       --warn-line: #c9772a;
       --warn-text: #e8b982;
@@ -45,69 +54,260 @@
     -webkit-text-size-adjust: 100%;
   }
 
-  main { max-width: 46rem; margin: 0 auto; }
+  a { color: var(--accent); }
+  a:hover { text-decoration-thickness: 2px; }
+
+  main { max-width: 48rem; margin: 0 auto; }
 
   header {
-    padding: 48px 0 20px;
+    padding: 40px 0 24px;
     border-bottom: 1px solid var(--line);
     margin-bottom: 28px;
   }
-  h1 { font-size: 1.6rem; margin: 0 0 6px; }
-  .subtitle { color: var(--soft); margin: 0; font-size: 0.95rem; }
 
-  .switch { margin-top: 22px; display: flex; gap: 8px; }
-  .switch button {
-    font: inherit;
-    font-size: 0.9rem;
-    padding: 7px 15px;
+  .back-link {
+    display: inline-block;
+    margin-bottom: 18px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--soft);
+    text-decoration: none;
+  }
+  .back-link:hover { color: var(--accent); }
+
+  .header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .header-brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .brand-mark {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: var(--accent);
+    color: var(--bg);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    flex-shrink: 0;
+    box-shadow: var(--shadow);
+  }
+
+  .header-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 15px;
+    object-fit: cover;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    flex-shrink: 0;
+    background: var(--surface);
+  }
+
+  h1 {
+    font-size: 1.65rem;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin: 0 0 4px;
+  }
+  .subtitle { color: var(--soft); margin: 0; font-size: 0.92rem; }
+
+  .switch {
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px;
     border-radius: 999px;
     border: 1px solid var(--line);
-    background: var(--card);
-    color: var(--text);
-    cursor: pointer;
+    background: var(--surface);
   }
+  .switch button {
+    font: inherit;
+    font-size: 0.85rem;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 0;
+    background: transparent;
+    color: var(--soft);
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .switch button:hover { color: var(--text); }
   .switch button[aria-pressed="true"] {
     background: var(--accent);
-    border-color: var(--accent);
     color: var(--bg);
     font-weight: 600;
   }
 
-  .intro { color: var(--soft); font-size: 0.95rem; margin: 0 0 22px; }
+  .intro-block { margin: 0 0 22px; }
+  .intro {
+    color: var(--text);
+    font-size: 1.05rem;
+    margin: 0;
+  }
+
+  .trust-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .trust-pill {
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
 
   nav {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    padding-bottom: 26px;
+    padding-bottom: 24px;
     margin-bottom: 8px;
     border-bottom: 1px solid var(--line);
   }
   nav a {
-    font-size: 0.9rem;
-    padding: 6px 13px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    padding: 6px 14px;
     border-radius: 999px;
     border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--accent);
+    text-decoration: none;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  nav a:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  section { padding-top: 28px; }
+  h2 {
+    font-size: 1.3rem;
+    letter-spacing: -0.015em;
+    margin: 0 0 6px;
+    scroll-margin-top: 20px;
+  }
+  h3 { font-size: 1rem; margin: 24px 0 4px; }
+  p { margin: 0 0 12px; }
+  ul { margin: 0 0 14px; padding-left: 20px; }
+  li { margin-bottom: 6px; }
+  .updated { color: var(--soft); font-size: 0.85rem; margin-bottom: 18px; }
+
+  .app-grid {
+    display: grid;
+    gap: 14px;
+    margin-top: 16px;
+  }
+
+  .app-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 20px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+  .app-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--accent);
+  }
+
+  .app-icon {
+    width: 68px;
+    height: 68px;
+    border-radius: 17px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 1px solid var(--line);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     background: var(--card);
+  }
+
+  .app-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .app-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 3px;
+  }
+  .app-name {
+    font-size: 1.08rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  .app-badge {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--soft);
+    border: 1px solid var(--line);
+  }
+
+  .app-tagline {
+    margin: 0 0 8px;
+    color: var(--soft);
+    font-size: 0.94rem;
+    line-height: 1.45;
+  }
+
+  .app-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.9rem;
+    font-weight: 600;
     color: var(--accent);
     text-decoration: none;
   }
-  nav a:hover { border-color: var(--accent); }
+  .app-link:hover { text-decoration: underline; }
 
-  section { padding-top: 28px; }
-  h2 { font-size: 1.3rem; margin: 0 0 4px; scroll-margin-top: 20px; }
-  h3 { font-size: 1rem; margin: 26px 0 4px; }
-  p { margin: 0 0 12px; }
-  .updated { color: var(--soft); font-size: 0.85rem; margin-bottom: 18px; }
+  .doc-section {
+    margin-top: 28px;
+    padding: 24px 26px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+  .doc-section > :last-child { margin-bottom: 0; }
 
   .draft {
-    max-width: 46rem;
+    max-width: 48rem;
     margin: 24px auto 0;
     padding: 14px 16px;
     border: 2px solid var(--warn-line);
     background: var(--warn-bg);
     color: var(--warn-text);
-    border-radius: 10px;
+    border-radius: 12px;
     font-size: 0.95rem;
   }
   code {
@@ -126,6 +326,13 @@
     font-size: 0.85rem;
   }
 
+  @media (max-width: 520px) {
+    header { padding-top: 28px; }
+    .app-card { padding: 14px 15px; gap: 14px; align-items: flex-start; }
+    .app-icon { width: 56px; height: 56px; border-radius: 14px; }
+    .doc-section { padding: 18px 18px; }
+  }
+
   /* Ohne JavaScript sind BEIDE Sprachen sichtbar. Das ist unschoen, aber
      lesbar - und lesbar ist bei einer Datenschutzerklaerung das Wichtigere.
      Erst das Skript unten blendet eine aus. */
@@ -135,24 +342,35 @@
 <body>
 <main>
   <header>
-    <h1>Leafmate</h1>
-    <p class="subtitle">Datenschutz · Nutzungsbedingungen · Verwendete Software</p>
-    <div class="switch" role="group" aria-label="Sprache / Language">
-      <button type="button" data-set="de" aria-pressed="true">Deutsch</button>
-      <button type="button" data-set="en" aria-pressed="false">English</button>
+    <a class="back-link" href="../">← AJ Clarity Systems</a>
+    <div class="header-row">
+      <div class="header-brand">
+        <img class="header-icon" src="../icons/leafmate.png" alt="Leafmate Icon" width="56" height="56">
+        <div>
+          <h1>Leafmate</h1>
+          <p class="subtitle">Datenschutz · Nutzungsbedingungen · Verwendete Software</p>
+        </div>
+      </div>
+      <div class="switch" role="group" aria-label="Sprache / Language">
+        <button type="button" data-set="de" aria-pressed="true">Deutsch</button>
+        <button type="button" data-set="en" aria-pressed="false">English</button>
+      </div>
     </div>
   </header>
 
   <div class="lang" data-lang="de" lang="de">
-    <p class="intro">Deine Pflanzen und Fotos bleiben auf deinem Handy. Es wird nichts übertragen.</p>
+    <div class="intro-block">
+      <p class="intro">Deine Pflanzen und Fotos bleiben auf deinem Handy. Es wird nichts übertragen.</p>
+    </div>
     <nav>
         <a href="#privacy-de">Datenschutz</a>
         <a href="#terms-de">Nutzungsbedingungen</a>
         <a href="#licenses-de">Verwendete Software</a>
+        <a href="../#imprint-de">Impressum →</a>
     </nav>
     <p><a href="../#imprint-de">Impressum →</a></p>
 
-    <section id="privacy-de">
+    <section id="privacy-de" class="doc-section">
       <h2>Datenschutz</h2>
       <p class="updated">Stand 2026-10-25</p>
       <h3>Die kurze Fassung</h3>
@@ -179,7 +397,7 @@
       <p>Nach der DSGVO hast du Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch sowie das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren. Da wir keine Daten über dich haben, gibt es auf unserer Seite praktisch nichts zu beauskunften oder zu löschen. Bei Fragen schreib an die Adresse oben.</p>
     </section>
 
-    <section id="terms-de">
+    <section id="terms-de" class="doc-section">
       <h2>Nutzungsbedingungen</h2>
       <p class="updated">Stand 2026-10-25</p>
       <h3>Was diese App ist</h3>
@@ -198,7 +416,7 @@
       <p>Wir haften unbeschränkt für Vorsatz und grobe Fahrlässigkeit sowie für die Verletzung von Leben, Körper oder Gesundheit. Im Übrigen ist die Haftung auf die Verletzung wesentlicher Vertragspflichten und auf den bei dieser Art von Vertrag typischerweise vorhersehbaren Schaden begrenzt.</p>
     </section>
 
-    <section id="licenses-de">
+    <section id="licenses-de" class="doc-section">
       <h2>Verwendete Software</h2>
       <p class="updated">Stand 2026-10-25</p>
       <p>Diese App selbst ist nicht Open Source - ihr Quelltext ist nicht veröffentlicht, und alle Rechte sind vorbehalten. Sie baut auf fremden Bausteinen unter der MIT-Lizenz auf, die verlangt, dass der Urheberrechtsvermerk weitergegeben wird. Genau das tut diese Seite. Die Musterfotos der Pflanzen stehen unter Einstellungen → Bildnachweise.</p>
@@ -220,15 +438,18 @@
   </div>
 
   <div class="lang" data-lang="en" lang="en">
-    <p class="intro">Your plants and photos stay on your phone. Nothing is sent anywhere.</p>
+    <div class="intro-block">
+      <p class="intro">Your plants and photos stay on your phone. Nothing is sent anywhere.</p>
+    </div>
     <nav>
         <a href="#privacy-en">Privacy</a>
         <a href="#terms-en">Terms of use</a>
         <a href="#licenses-en">Third-party software</a>
+        <a href="../#imprint-en">Imprint →</a>
     </nav>
     <p><a href="../#imprint-en">Imprint →</a></p>
 
-    <section id="privacy-en">
+    <section id="privacy-en" class="doc-section">
       <h2>Privacy</h2>
       <p class="updated">As of 2026-10-25</p>
       <h3>The short version</h3>
@@ -255,7 +476,7 @@
       <p>Under the GDPR you have the right to information, correction, deletion, restriction, data portability and objection, and the right to complain to a data protection authority. Since we hold no data about you, there is in practice nothing to disclose or delete on our side. For questions, write to the address above.</p>
     </section>
 
-    <section id="terms-en">
+    <section id="terms-en" class="doc-section">
       <h2>Terms of use</h2>
       <p class="updated">As of 2026-10-25</p>
       <h3>What this app is</h3>
@@ -274,7 +495,7 @@
       <p>We are liable without limitation for intent and gross negligence, and for injury to life, body or health. Otherwise liability is limited to a breach of essential contractual obligations and to the damage typically foreseeable for this kind of contract.</p>
     </section>
 
-    <section id="licenses-en">
+    <section id="licenses-en" class="doc-section">
       <h2>Third-party software</h2>
       <p class="updated">As of 2026-10-25</p>
       <p>This app itself is not open source - its source code is not published, and all rights are reserved. It builds on third-party components under the MIT license, which requires passing on the copyright notice. That is what this page does. The sample plant photos are listed under Settings → Image credits.</p>

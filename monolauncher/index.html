@@ -3,26 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MonoLauncher – Datenschutz &amp; Nutzungsbedingungen · AJ Clarity Systems</title>
-<meta name="description" content="Datenschutzerklärung, Nutzungsbedingungen und Impressum für MonoLauncher von AJ Clarity Systems.">
+<title>MonoLauncher – Datenschutz und Nutzungsbedingungen</title>
+<meta name="description" content="Datenschutzerklärung und Nutzungsbedingungen der App MonoLauncher.">
+<link rel="icon" type="image/png" href="../icons/monolauncher.png">
+<!-- Diese Seite wird erzeugt. Nicht von Hand aendern - sonst laeuft sie mit
+     der App auseinander. Quelle: legal.ts, Werkzeug: npm run legal -->
 <style>
   :root {
     color-scheme: light dark;
-    --bg: #ffffff;
-    --card: #f6f7f5;
-    --text: #1c2419;
-    --soft: #5a6a56;
-    --line: #e1e8dd;
+    --bg: #f8faf7;
+    --surface: #ffffff;
+    --card: #f2f5f0;
+    --text: #1a2318;
+    --soft: #566653;
+    --line: #dfe6dc;
     --accent: #3d6b46;
+    --accent-soft: #eaf2eb;
+    --shadow: 0 2px 10px rgba(26, 35, 24, 0.05);
+    --shadow-hover: 0 8px 24px rgba(26, 35, 24, 0.09);
+    --warn-bg: #fdf3e7;
+    --warn-line: #c9772a;
+    --warn-text: #7a4512;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #14180f;
-      --card: #1d2318;
-      --text: #e8eee4;
-      --soft: #9fb098;
-      --line: #2d3626;
+      --bg: #12160f;
+      --surface: #191f15;
+      --card: #21281c;
+      --text: #e9efe6;
+      --soft: #9eb098;
+      --line: #2b3525;
       --accent: #8fc39a;
+      --accent-soft: #212e22;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.38);
+      --warn-bg: #2d2113;
+      --warn-line: #c9772a;
+      --warn-text: #e8b982;
     }
   }
 
@@ -37,62 +54,269 @@
     -webkit-text-size-adjust: 100%;
   }
 
-  main { max-width: 46rem; margin: 0 auto; }
+  a { color: var(--accent); }
+  a:hover { text-decoration-thickness: 2px; }
+
+  main { max-width: 48rem; margin: 0 auto; }
 
   header {
-    padding: 48px 0 20px;
+    padding: 40px 0 24px;
     border-bottom: 1px solid var(--line);
     margin-bottom: 28px;
   }
-  h1 { font-size: 1.6rem; margin: 0 0 6px; }
-  .subtitle { color: var(--soft); margin: 0; font-size: 0.95rem; }
 
-  .switch { margin-top: 22px; display: flex; gap: 8px; }
-  .switch button {
-    font: inherit;
-    font-size: 0.9rem;
-    padding: 7px 15px;
+  .back-link {
+    display: inline-block;
+    margin-bottom: 18px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--soft);
+    text-decoration: none;
+  }
+  .back-link:hover { color: var(--accent); }
+
+  .header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .header-brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .brand-mark {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: var(--accent);
+    color: var(--bg);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    flex-shrink: 0;
+    box-shadow: var(--shadow);
+  }
+
+  .header-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 15px;
+    object-fit: cover;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    flex-shrink: 0;
+    background: var(--surface);
+  }
+
+  h1 {
+    font-size: 1.65rem;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin: 0 0 4px;
+  }
+  .subtitle { color: var(--soft); margin: 0; font-size: 0.92rem; }
+
+  .switch {
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px;
     border-radius: 999px;
     border: 1px solid var(--line);
-    background: var(--card);
-    color: var(--text);
-    cursor: pointer;
+    background: var(--surface);
   }
+  .switch button {
+    font: inherit;
+    font-size: 0.85rem;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 0;
+    background: transparent;
+    color: var(--soft);
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .switch button:hover { color: var(--text); }
   .switch button[aria-pressed="true"] {
     background: var(--accent);
-    border-color: var(--accent);
     color: var(--bg);
     font-weight: 600;
   }
 
-  .intro { color: var(--soft); font-size: 0.95rem; margin: 0 0 22px; }
+  .intro-block { margin: 0 0 22px; }
+  .intro {
+    color: var(--text);
+    font-size: 1.05rem;
+    margin: 0;
+  }
+
+  .trust-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .trust-pill {
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
 
   nav {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    padding-bottom: 26px;
+    padding-bottom: 24px;
     margin-bottom: 8px;
     border-bottom: 1px solid var(--line);
   }
   nav a {
-    font-size: 0.9rem;
-    padding: 6px 13px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    padding: 6px 14px;
     border-radius: 999px;
     border: 1px solid var(--line);
-    background: var(--card);
+    background: var(--surface);
     color: var(--accent);
     text-decoration: none;
+    transition: border-color 0.15s ease, background 0.15s ease;
   }
-  nav a:hover { border-color: var(--accent); }
+  nav a:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
 
   section { padding-top: 28px; }
-  h2 { font-size: 1.3rem; margin: 0 0 4px; scroll-margin-top: 20px; }
+  h2 {
+    font-size: 1.3rem;
+    letter-spacing: -0.015em;
+    margin: 0 0 6px;
+    scroll-margin-top: 20px;
+  }
   h3 { font-size: 1rem; margin: 24px 0 4px; }
   p { margin: 0 0 12px; }
   ul { margin: 0 0 14px; padding-left: 20px; }
   li { margin-bottom: 6px; }
   .updated { color: var(--soft); font-size: 0.85rem; margin-bottom: 18px; }
+
+  .app-grid {
+    display: grid;
+    gap: 14px;
+    margin-top: 16px;
+  }
+
+  .app-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 20px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+  .app-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--accent);
+  }
+
+  .app-icon {
+    width: 68px;
+    height: 68px;
+    border-radius: 17px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 1px solid var(--line);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    background: var(--card);
+  }
+
+  .app-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .app-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 3px;
+  }
+  .app-name {
+    font-size: 1.08rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  .app-badge {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--soft);
+    border: 1px solid var(--line);
+  }
+
+  .app-tagline {
+    margin: 0 0 8px;
+    color: var(--soft);
+    font-size: 0.94rem;
+    line-height: 1.45;
+  }
+
+  .app-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .app-link:hover { text-decoration: underline; }
+
+  .doc-section {
+    margin-top: 28px;
+    padding: 24px 26px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+  .doc-section > :last-child { margin-bottom: 0; }
+
+  .draft {
+    max-width: 48rem;
+    margin: 24px auto 0;
+    padding: 14px 16px;
+    border: 2px solid var(--warn-line);
+    background: var(--warn-bg);
+    color: var(--warn-text);
+    border-radius: 12px;
+    font-size: 0.95rem;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--card);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
 
   footer {
     margin-top: 56px;
@@ -101,41 +325,57 @@
     color: var(--soft);
     font-size: 0.85rem;
   }
-  footer a { color: var(--accent); text-decoration: none; }
 
+  @media (max-width: 520px) {
+    header { padding-top: 28px; }
+    .app-card { padding: 14px 15px; gap: 14px; align-items: flex-start; }
+    .app-icon { width: 56px; height: 56px; border-radius: 14px; }
+    .doc-section { padding: 18px 18px; }
+  }
+
+  /* Ohne JavaScript sind BEIDE Sprachen sichtbar. Das ist unschoen, aber
+     lesbar - und lesbar ist bei einer Datenschutzerklaerung das Wichtigere.
+     Erst das Skript unten blendet eine aus. */
   .js .lang[hidden] { display: none; }
 </style>
 </head>
 <body>
 <main>
   <header>
-    <h1>MonoLauncher</h1>
-    <p class="subtitle">AJ Clarity Systems · Datenschutz &amp; Nutzungsbedingungen</p>
-    <div class="switch" role="group" aria-label="Sprache / Language">
-      <button type="button" data-set="de" aria-pressed="true">Deutsch</button>
-      <button type="button" data-set="en" aria-pressed="false">English</button>
+    <a class="back-link" href="../">← AJ Clarity Systems</a>
+    <div class="header-row">
+      <div class="header-brand">
+        <img class="header-icon" src="../icons/monolauncher.png" alt="MonoLauncher Icon" width="56" height="56">
+        <div>
+          <h1>MonoLauncher</h1>
+          <p class="subtitle">Datenschutz · Nutzungsbedingungen</p>
+        </div>
+      </div>
+      <div class="switch" role="group" aria-label="Sprache / Language">
+        <button type="button" data-set="de" aria-pressed="true">Deutsch</button>
+        <button type="button" data-set="en" aria-pressed="false">English</button>
+      </div>
     </div>
   </header>
 
   <div class="lang" data-lang="de" lang="de">
-    <p class="intro">MonoLauncher arbeitet vollständig offline. Deine Favoriten, Nutzungszeiten, App-Limits, Notizen und Kalendertermine verlassen niemals dein Gerät.</p>
+    <div class="intro-block">
+      <p class="intro">MonoLauncher arbeitet vollständig offline. Deine Favoriten, Nutzungszeiten, App-Limits, Notizen und Kalendertermine verlassen niemals dein Gerät.</p>
+    </div>
     <nav>
-      <a href="#privacy-de">Datenschutz</a>
-      <a href="#terms-de">Nutzungsbedingungen</a>
-      <a href="#imprint-de">Impressum</a>
-      <a href="../">← Alle Apps</a>
+        <a href="#privacy-de">Datenschutzerklärung</a>
+        <a href="#terms-de">Nutzungsbedingungen</a>
+        <a href="../#imprint-de">Impressum →</a>
     </nav>
+    <p><a href="../#imprint-de">Impressum →</a></p>
 
-    <section id="privacy-de">
+    <section id="privacy-de" class="doc-section">
       <h2>Datenschutzerklärung</h2>
       <p class="updated">Stand 2026-12-01</p>
-
       <h3>1. Verantwortlicher</h3>
       <p>AJ Clarity Systems · Inhaber: Alexander Jentzsch, Mühlbauerweg 15, 09128 Chemnitz, Deutschland · E-Mail: support@ajclaritysystems.com</p>
-
       <h3>2. Grundsatz: 100 % lokal auf deinem Gerät</h3>
       <p>MonoLauncher betreibt keine eigenen Server, erstellt kein Nutzerkonto und verwendet keine Werbe- oder Tracking-SDKs (kein Google Analytics, kein Meta SDK, kein Crash-Tracking an Dritte). Alle Einstellungen, Favoriten, Notizen, App-Limits und Passwort-Hashes werden ausschließlich lokal im geschützten App-Speicher (Android DataStore) gespeichert.</p>
-
       <h3>3. Welche Android-Berechtigungen genutzt werden (und warum)</h3>
       <ul>
         <li><strong>Installierte Apps abfragen (QUERY_ALL_PACKAGES):</strong> Erforderlich, weil MonoLauncher ein Android-Startbildschirm (Launcher) ist und dir deine installierten Apps anzeigen und starten muss. Die App-Liste wird niemals übertragen.</li>
@@ -145,51 +385,40 @@
         <li><strong>Bitte nicht stören (ACCESS_NOTIFICATION_POLICY, optional):</strong> Nur wenn du im optionalen Fokus-Modus Benachrichtigungen stummschalten möchtest.</li>
         <li><strong>Hintergrundbild setzen (SET_WALLPAPER, optional):</strong> Nur wenn du auf den Button tippst, um ein Theme-Wallpaper auf deinen Hintergrund/Sperrbildschirm anzuwenden.</li>
       </ul>
-
       <h3>4. In-App-Kauf über Google Play</h3>
       <p>Wenn du MonoLauncher Pro (einmaliger Kauf, kein Abo) freischaltest, erfolgt die Zahlungsabwicklung ausschließlich über Google Play (Google Ireland Limited). AJ Clarity Systems erhält dabei keinerlei Zahlungs- oder Kontodaten, sondern lediglich die Bestätigung von Google Play, dass der Kauf aktiv ist.</p>
-
       <h3>5. Löschung deiner Daten</h3>
       <p>Da alle Daten ausschließlich lokal auf deinem Gerät liegen, kannst du sie jederzeit vollständig entfernen, indem du in den Android-Einstellungen die App-Daten von MonoLauncher löschst oder die App deinstallierst.</p>
-
       <h3>6. Deine Rechte (DSGVO)</h3>
       <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung sowie Beschwerde bei einer Datenschutzaufsichtsbehörde. Bei Fragen erreichst du uns jederzeit unter support@ajclaritysystems.com.</p>
     </section>
 
-    <section id="terms-de">
+    <section id="terms-de" class="doc-section">
       <h2>Nutzungsbedingungen</h2>
       <p class="updated">Stand 2026-12-01</p>
       <p>MonoLauncher wird als minimalistischer Android-Launcher bereitgestellt. Du kannst jederzeit in den MonoLauncher-Einstellungen oder den Android-Systemeinstellungen zu deinem Standard-Startbildschirm zurückwechseln.</p>
       <p>MonoLauncher Pro ist eine einmalige Zahlung (Lifetime-Lizenz) über Google Play für dein Google-Konto – ohne wiederkehrendes Abo. Erstattungen richten sich nach den geltenden Google-Play-Richtlinien.</p>
     </section>
-
-    <section id="imprint-de">
-      <h2>Impressum</h2>
-      <p>AJ Clarity Systems<br>Inhaber: Alexander Jentzsch<br>Mühlbauerweg 15<br>09128 Chemnitz<br>Deutschland</p>
-      <p>E-Mail: support@ajclaritysystems.com<br>Telefon: +49 1523 3947145</p>
-      <p>Kleinunternehmer nach § 19 UStG.</p>
-    </section>
   </div>
 
   <div class="lang" data-lang="en" lang="en">
-    <p class="intro">MonoLauncher works 100% offline. Your favorites, usage times, app limits, notes, and calendar events never leave your device.</p>
+    <div class="intro-block">
+      <p class="intro">MonoLauncher works 100% offline. Your favorites, usage times, app limits, notes, and calendar events never leave your device.</p>
+    </div>
     <nav>
-      <a href="#privacy-en">Privacy Policy</a>
-      <a href="#terms-en">Terms of Use</a>
-      <a href="#imprint-en">Imprint</a>
-      <a href="../">← All apps</a>
+        <a href="#privacy-en">Privacy Policy</a>
+        <a href="#terms-en">Terms of Use</a>
+        <a href="../#imprint-en">Imprint →</a>
     </nav>
+    <p><a href="../#imprint-en">Imprint →</a></p>
 
-    <section id="privacy-en">
+    <section id="privacy-en" class="doc-section">
       <h2>Privacy Policy</h2>
       <p class="updated">As of 2026-12-01</p>
-
       <h3>1. Controller</h3>
       <p>AJ Clarity Systems · Owner: Alexander Jentzsch, Mühlbauerweg 15, 09128 Chemnitz, Germany · Email: support@ajclaritysystems.com</p>
-
       <h3>2. Core Principle: 100% Local on Your Device</h3>
       <p>MonoLauncher does not operate any backend servers, does not require an account, and does not include any advertising or analytics SDKs. All settings, favorites, quick notes, app limits, and password hashes are stored exclusively on your device in local Android DataStore storage.</p>
-
       <h3>3. Android Permissions We Use (and Why)</h3>
       <ul>
         <li><strong>Query Installed Apps (QUERY_ALL_PACKAGES):</strong> Required because MonoLauncher is an Android Home Screen launcher and must display and launch your installed apps. Your app list is never transmitted.</li>
@@ -199,39 +428,33 @@
         <li><strong>Do Not Disturb Access (ACCESS_NOTIFICATION_POLICY, optional):</strong> Used only if you choose to silence notifications during Focus Mode.</li>
         <li><strong>Set Wallpaper (SET_WALLPAPER, optional):</strong> Used only when you tap the button to apply a theme wallpaper to your home/lock screen.</li>
       </ul>
-
       <h3>4. In-App Purchase via Google Play</h3>
       <p>If you unlock MonoLauncher Pro (one-time purchase, no subscription), payment is processed exclusively by Google Play (Google Ireland Limited). AJ Clarity Systems never receives payment or banking details—only the purchase entitlement confirmation from Google Play.</p>
-
       <h3>5. Deleting Your Data</h3>
       <p>Because all data is stored strictly on your device, you can permanently delete everything at any time by clearing MonoLauncher's app storage in Android settings or uninstalling the app.</p>
-
       <h3>6. Your Rights (GDPR)</h3>
       <p>You have the right to access, rectify, or delete your data and to lodge a complaint with a supervisory authority. Contact us anytime at support@ajclaritysystems.com.</p>
     </section>
 
-    <section id="terms-en">
+    <section id="terms-en" class="doc-section">
       <h2>Terms of Use</h2>
       <p class="updated">As of 2026-12-01</p>
       <p>MonoLauncher is provided as a minimalist Android home screen launcher. You can switch back to your default home screen at any time via MonoLauncher Settings or Android system settings.</p>
       <p>MonoLauncher Pro is a one-time payment (lifetime license) via Google Play tied to your Google account—with no recurring subscription. Refunds follow Google Play's standard refund policy.</p>
     </section>
-
-    <section id="imprint-en">
-      <h2>Imprint</h2>
-      <p>AJ Clarity Systems<br>Owner: Alexander Jentzsch<br>Mühlbauerweg 15<br>09128 Chemnitz<br>Germany</p>
-      <p>Email: support@ajclaritysystems.com<br>Phone: +49 1523 3947145</p>
-      <p>Small business under § 19 UStG (Germany).</p>
-    </section>
   </div>
 
   <footer>
-    <p><a href="../">AJ Clarity Systems – Übersicht / Overview</a></p>
+    <p>Diese Seite wird aus dem Quelltext der App erzeugt und enthält denselben
+      Text, der auch in der App unter Einstellungen → Rechtliches steht.</p>
   </footer>
 </main>
 
 <script>
+  // Die Klasse setzt das Skript selbst: ohne JavaScript bleiben beide
+  // Sprachen sichtbar, statt dass eine unerreichbar verschwindet.
   document.documentElement.classList.add('js');
+
   var blocks = document.querySelectorAll('.lang');
   var buttons = document.querySelectorAll('.switch button');
 
@@ -248,6 +471,8 @@
     b.addEventListener('click', function () { show(b.dataset.set); });
   });
 
+  // Reihenfolge: was zuletzt gewaehlt wurde, sonst die Sprache des Browsers,
+  // sonst Deutsch.
   var saved = null;
   try { saved = localStorage.getItem('legal-lang'); } catch (e) {}
   var browser = (navigator.language || 'de').slice(0, 2);

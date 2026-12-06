@@ -7,3 +7,6 @@
 * text eol=lf
 *.html text eol=lf
 CNAME text eol=lf
+*.png binary
+*.webp binary
+*.ico binary
