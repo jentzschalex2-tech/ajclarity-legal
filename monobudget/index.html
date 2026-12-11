@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MonoBudget – Datenschutz und Nutzungsbedingungen</title>
+<meta name="description" content="Privates Haushaltsbuch &amp; Ausgaben-Tracker – Datenschutzerklärung und Nutzungsbedingungen der App MonoBudget.">
+<link rel="icon" type="image/png" href="../icons/monobudget.png">
+<!-- Diese Seite wird erzeugt. Nicht von Hand aendern - sonst laeuft sie mit
+     der App auseinander. Quelle: legal.ts, Werkzeug: npm run legal -->
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f8faf7;
+    --surface: #ffffff;
+    --card: #f2f5f0;
+    --text: #1a2318;
+    --soft: #566653;
+    --line: #dfe6dc;
+    --accent: #3d6b46;
+    --accent-hover: #2f5737;
+    --accent-soft: #eaf2eb;
+    --glow: rgba(61, 107, 70, 0.10);
+    --shadow: 0 2px 10px rgba(26, 35, 24, 0.05);
+    --shadow-hover: 0 8px 24px rgba(26, 35, 24, 0.09);
+    --warn-bg: #fdf3e7;
+    --warn-line: #c9772a;
+    --warn-text: #7a4512;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12160f;
+      --surface: #191f15;
+      --card: #21281c;
+      --text: #e9efe6;
+      --soft: #9eb098;
+      --line: #2b3525;
+      --accent: #8fc39a;
+      --accent-hover: #a5d4af;
+      --accent-soft: #212e22;
+      --glow: rgba(143, 195, 154, 0.11);
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.38);
+      --warn-bg: #2d2113;
+      --warn-line: #c9772a;
+      --warn-text: #e8b982;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 0 20px 80px;
+    background-color: var(--bg);
+    background-image: radial-gradient(ellipse 85% 420px at 50% -120px, var(--glow), transparent 72%);
+    background-repeat: no-repeat;
+    color: var(--text);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  header, .principles-grid, .app-card, .support-card, .about-card, .doc-section {
+    animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .principles-grid { animation-delay: 0.05s; }
+  .app-card:nth-child(1) { animation-delay: 0.08s; }
+  .app-card:nth-child(2) { animation-delay: 0.13s; }
+  .app-card:nth-child(3) { animation-delay: 0.18s; }
+  .support-card { animation-delay: 0.2s; }
+  @media (prefers-reduced-motion: reduce) {
+    header, .principles-grid, .app-card, .support-card, .about-card, .doc-section {
+      animation: none;
+    }
+  }
+
+  a { color: var(--accent); }
+  a:hover { text-decoration-thickness: 2px; }
+
+  main { max-width: 48rem; margin: 0 auto; }
+
+  header {
+    padding: 40px 0 24px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 28px;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-bottom: 18px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--soft);
+    text-decoration: none;
+  }
+  .back-link:hover { color: var(--accent); }
+
+  .header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .header-brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .brand-logo {
+    width: 56px;
+    height: 56px;
+    border-radius: 15px;
+    flex-shrink: 0;
+    box-shadow: var(--shadow);
+    display: block;
+  }
+
+  .header-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 15px;
+    object-fit: cover;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    flex-shrink: 0;
+    background: var(--surface);
+  }
+
+  h1 {
+    font-size: 1.65rem;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin: 0 0 4px;
+  }
+  .wordmark {
+    font-size: 1.7rem;
+    line-height: 1.15;
+    margin: 0 0 5px;
+    letter-spacing: -0.025em;
+  }
+  .wm-aj {
+    color: var(--accent);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .wm-clarity {
+    color: var(--text);
+    font-weight: 700;
+  }
+  .wm-systems {
+    color: var(--soft);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  .subtitle {
+    color: var(--soft);
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .switch {
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .switch button {
+    font: inherit;
+    font-size: 0.85rem;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 0;
+    background: transparent;
+    color: var(--soft);
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .switch button:hover { color: var(--text); }
+  .switch button[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--bg);
+    font-weight: 600;
+  }
+
+  .intro-block { margin: 0 0 22px; }
+  .intro {
+    color: var(--text);
+    font-size: 1.05rem;
+    margin: 0;
+  }
+
+  .trust-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .trust-pill {
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-bottom: 24px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  nav a {
+    font-size: 0.88rem;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--accent);
+    text-decoration: none;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  nav a:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  section { padding-top: 28px; }
+  h2 {
+    font-size: 1.3rem;
+    letter-spacing: -0.015em;
+    margin: 0 0 6px;
+    scroll-margin-top: 20px;
+  }
+  h3 { font-size: 1rem; margin: 24px 0 4px; }
+  p { margin: 0 0 12px; }
+  ul { margin: 0 0 14px; padding-left: 20px; }
+  li { margin-bottom: 6px; }
+  .updated { color: var(--soft); font-size: 0.85rem; margin-bottom: 18px; }
+
+  .app-grid {
+    display: grid;
+    gap: 18px;
+    margin-top: 16px;
+  }
+
+  .app-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 22px 24px;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+  .app-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--accent);
+  }
+  .app-card:focus-within {
+    border-color: var(--accent);
+  }
+
+  .app-name-link {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .app-name-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+  }
+  .app-card:hover .app-name-link { color: var(--accent); }
+
+  .app-top {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .app-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 1px solid var(--line);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    background: var(--card);
+  }
+
+  .app-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .app-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 3px;
+  }
+  .app-name {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--text);
+  }
+  .app-badge {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--soft);
+    border: 1px solid var(--line);
+  }
+
+  .app-tagline {
+    margin: 0;
+    color: var(--accent);
+    font-size: 0.92rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .app-desc {
+    margin: 0;
+    color: var(--soft);
+    font-size: 0.94rem;
+    line-height: 1.6;
+  }
+
+  .app-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .app-tag {
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--line);
+  }
+
+  .app-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+  .app-btn {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    padding: 6px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--text);
+    text-decoration: none;
+    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+  }
+  .app-btn:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .app-btn-primary {
+    margin-left: auto;
+    border-color: transparent;
+    background: transparent;
+    color: var(--accent);
+    padding-left: 6px;
+    padding-right: 4px;
+  }
+  .app-btn-primary:hover {
+    background: transparent;
+    border-color: transparent;
+    text-decoration: underline;
+  }
+
+  .play-btn {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+    text-decoration: none;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  }
+  .play-btn:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+    transform: translateY(-1px);
+  }
+  .play-btn svg { width: 13px; height: 13px; flex-shrink: 0; fill: currentColor; }
+
+  .play-soon {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px dashed var(--line);
+    background: var(--card);
+    color: var(--soft);
+  }
+
+  .principles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 22px;
+  }
+  .principle-card {
+    padding: 16px 17px;
+    border-radius: 15px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+  .principle-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+  .principle-icon svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .principle-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    margin: 0 0 4px;
+    color: var(--text);
+  }
+  .principle-text {
+    font-size: 0.84rem;
+    line-height: 1.48;
+    margin: 0;
+    color: var(--soft);
+  }
+
+  .support-card {
+    margin-top: 28px;
+    padding: 22px 24px;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    background: linear-gradient(135deg, var(--surface) 0%, var(--accent-soft) 100%);
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .support-copy { flex: 1; min-width: 220px; }
+  .support-copy h2 { font-size: 1.12rem; margin: 0 0 4px; }
+  .support-copy p { margin: 0; color: var(--soft); font-size: 0.92rem; }
+
+  .about-card {
+    margin-top: 22px;
+    padding: 20px 24px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+  .about-card h2 {
+    font-size: 1.05rem;
+    margin: 0 0 8px;
+  }
+  .about-card .app-desc { margin-bottom: 14px; }
+  .about-footer {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .doc-section {
+    margin-top: 28px;
+    padding: 24px 26px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+  .doc-section > :last-child { margin-bottom: 0; }
+
+  .legal-toggle { padding: 0; overflow: hidden; }
+  .toggle-summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 20px 24px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s ease;
+  }
+  .toggle-summary::-webkit-details-marker { display: none; }
+  .toggle-summary:hover { background: var(--card); }
+  .toggle-heading {
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--text);
+  }
+  .toggle-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--accent);
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+  }
+  .toggle-hint::after {
+    content: "▾";
+    display: inline-block;
+    transition: transform 0.18s ease;
+  }
+  details[open] > summary .toggle-hint::after {
+    transform: rotate(180deg);
+  }
+  .toggle-body {
+    padding: 4px 24px 24px;
+    border-top: 1px solid var(--line);
+  }
+  .toggle-body > :last-child { margin-bottom: 0; }
+
+  .inline-toggle {
+    margin: 18px 0 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+    overflow: hidden;
+  }
+  .inline-toggle summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 15px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .inline-toggle summary::-webkit-details-marker { display: none; }
+  .inline-toggle-title {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .inline-toggle-body {
+    padding: 12px 15px 14px;
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .inline-toggle-body > :last-child { margin-bottom: 0; }
+
+  .draft {
+    max-width: 48rem;
+    margin: 24px auto 0;
+    padding: 14px 16px;
+    border: 2px solid var(--warn-line);
+    background: var(--warn-bg);
+    color: var(--warn-text);
+    border-radius: 12px;
+    font-size: 0.95rem;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--card);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+
+  .imprint-footer {
+    margin-top: 44px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+  .imprint-summary {
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--soft);
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.15s ease;
+  }
+  .imprint-summary::-webkit-details-marker { display: none; }
+  .imprint-summary:hover { color: var(--accent); }
+  .imprint-summary::after {
+    content: "▾";
+    font-size: 0.78rem;
+    display: inline-block;
+    transition: transform 0.18s ease;
+  }
+  .imprint-footer[open] > .imprint-summary::after {
+    transform: rotate(180deg);
+  }
+  .imprint-body {
+    margin-top: 14px;
+    padding: 20px 22px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    font-size: 0.9rem;
+    color: var(--soft);
+  }
+  .imprint-body h3 {
+    font-size: 0.9rem;
+    color: var(--text);
+    margin: 16px 0 3px;
+  }
+  .imprint-body h3:first-of-type { margin-top: 0; }
+  .imprint-body > :last-child { margin-bottom: 0; }
+
+  footer {
+    margin-top: 20px;
+    color: var(--soft);
+    font-size: 0.82rem;
+  }
+
+  @media (max-width: 640px) {
+    .principles-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 520px) {
+    header { padding-top: 28px; }
+    .app-card { padding: 16px 16px; }
+    .app-icon { width: 54px; height: 54px; border-radius: 14px; }
+    .app-btn-primary { margin-left: 0; }
+    .support-card { padding: 18px 18px; }
+    .doc-section, .about-card { padding: 18px 18px; }
+  }
+
+  /* Ohne JavaScript sind BEIDE Sprachen sichtbar. Das ist unschoen, aber
+     lesbar - und lesbar ist bei einer Datenschutzerklaerung das Wichtigere.
+     Erst das Skript unten blendet eine aus. */
+  .js .lang[hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <a class="back-link" href="../">← AJ Clarity Systems</a>
+    <div class="header-row">
+      <div class="header-brand">
+        <img class="header-icon" src="../icons/monobudget.png" alt="MonoBudget Icon" width="56" height="56">
+        <div>
+          <h1>MonoBudget</h1>
+          <p class="subtitle">Datenschutz · Nutzungsbedingungen</p>
+        </div>
+      </div>
+      <div class="switch" role="group" aria-label="Sprache / Language">
+        <button type="button" data-set="de" aria-pressed="true">Deutsch</button>
+        <button type="button" data-set="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="lang" data-lang="de" lang="de">
+    <div class="intro-block">
+      <p class="intro">MonoBudget arbeitet vollständig offline. Deine Buchungen, Budgets, Fixkosten und Kündigungsfristen bleiben ausschließlich auf deinem Gerät.</p>
+    </div>
+    <nav>
+        <a href="#privacy-de">Datenschutzerklärung</a>
+        <a href="#terms-de">Nutzungsbedingungen</a>
+        <a href="../#imprint-de">Impressum →</a>
+    </nav>
+    <section class="about-card">
+      <h2>Über die App</h2>
+      <p class="app-desc">Erfasse Ausgaben und Einnahmen in 3 Sekunden, behalte Monatsbudgets, Fixkosten und Kündigungsfristen im Blick und schütze deine Finanzen per PIN oder Fingerabdruck – 100 % offline, ohne Cloud, ohne Bank-Login und mit fairem Einmalkauf statt Abo.</p>
+      <div class="app-tags">
+        <span class="app-tag">3-Sek.-Buchung</span>
+        <span class="app-tag">Budgets &amp; Fixkosten</span>
+        <span class="app-tag">Kündigungsfristen</span>
+        <span class="app-tag">Einmalkauf statt Abo</span>
+      </div>
+      <div class="about-footer">
+        <span class="play-soon">Bald bei Google Play</span>
+      </div>
+    </section>
+
+    <p><a href="../#imprint-de">Impressum →</a></p>
+
+    <section id="privacy-de" class="doc-section">
+      <h2>Datenschutzerklärung</h2>
+      <p class="updated">Stand 2026-12-11</p>
+      <details class="inline-toggle">
+        <summary><span class="inline-toggle-title">1. Verantwortlicher</span><span class="toggle-hint">Anschrift anzeigen</span></summary>
+        <div class="inline-toggle-body">
+          <p>AJ Clarity Systems · Inhaber: Alexander Jentzsch, Mühlbauerweg 15, 09128 Chemnitz, Deutschland · E-Mail: support@ajclaritysystems.com</p>
+        </div>
+      </details>
+      <h3>2. Grundsatz: 100 % lokal &amp; offline</h3>
+      <p>MonoBudget betreibt keine eigenen Server, erfordert kein Nutzerkonto, verbindet sich mit keinem Bankkonto und bindet keinerlei Werbe-, Analyse- oder Tracking-SDKs ein (kein Google Analytics, kein Meta SDK, kein Crash-Tracking an Dritte). Alle deine Buchungen, Budgets, Fixkosten, Kündigungsfristen und Einstellungen werden ausschließlich lokal im geschützten App-Speicher auf deinem Gerät gespeichert.</p>
+      <h3>3. PIN- &amp; Biometrie-Sperre</h3>
+      <p>Wenn du optional die App-Sperre aktivierst, wird deine 4-stellige PIN ausschließlich als SHA-256-Hash lokal auf deinem Gerät gespeichert. Eine optionale biometrische Entsperrung (Fingerabdruck / Face ID) erfolgt vollständig über die geschützte Systemschnittstelle deines Geräts; MonoBudget hat keinen Zugriff auf biometrische Daten.</p>
+      <h3>4. Lokale Backups &amp; CSV-Export</h3>
+      <p>Wenn du ein JSON-Backup oder einen CSV-Export erstellst, wird die Datei ausschließlich auf dein direktes Auslösen lokal erzeugt und über den Teilen-Dialog deines Geräts übergeben. AJ Clarity Systems erhält zu keinem Zeitpunkt Zugriff auf diese Dateien.</p>
+      <h3>5. In-App-Kauf über Google Play</h3>
+      <p>Wenn du MonoBudget Pro (einmaliger Kauf, kein Abo) freischaltest, erfolgt die Zahlungsabwicklung ausschließlich über Google Play (Google Ireland Limited). AJ Clarity Systems erhält dabei keinerlei Zahlungs- oder Kontodaten, sondern lediglich die Kaufbestätigung von Google Play.</p>
+      <h3>6. Löschung deiner Daten</h3>
+      <p>Da alle Daten ausschließlich lokal auf deinem Gerät liegen, kannst du jederzeit sämtliche Daten vollständig entfernen, indem du in den Android-Einstellungen die App-Daten von MonoBudget löschst oder die App deinstallierst.</p>
+      <h3>7. Deine Rechte (DSGVO)</h3>
+      <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung sowie Beschwerde bei einer Datenschutzaufsichtsbehörde. Bei Fragen erreichst du uns jederzeit unter support@ajclaritysystems.com.</p>
+    </section>
+
+    <section id="terms-de" class="doc-section">
+      <h2>Nutzungsbedingungen</h2>
+      <p class="updated">Stand 2026-12-11</p>
+      <p>MonoBudget ist ein privates Haushaltsbuch zur persönlichen Übersicht über Ausgaben, Einnahmen, Budgets und Vertragsfristen. Die App stellt keine Steuer-, Rechts- oder Anlageberatung dar; für die Richtigkeit und Vollständigkeit eigener Einträge sowie die Einhaltung von Kündigungsfristen bist du selbst verantwortlich.</p>
+      <p>MonoBudget Pro ist eine einmalige Zahlung (Lifetime-Lizenz) über Google Play für dein Google-Konto – ohne wiederkehrendes Abo. Erstattungen richten sich nach den geltenden Google-Play-Richtlinien.</p>
+    </section>
+  </div>
+
+  <div class="lang" data-lang="en" lang="en">
+    <div class="intro-block">
+      <p class="intro">MonoBudget works 100% offline. Your transactions, budgets, fixed costs, and cancellation deadlines stay strictly on your device.</p>
+    </div>
+    <nav>
+        <a href="#privacy-en">Privacy Policy</a>
+        <a href="#terms-en">Terms of Use</a>
+        <a href="../#imprint-en">Imprint →</a>
+    </nav>
+    <section class="about-card">
+      <h2>About the app</h2>
+      <p class="app-desc">Log expenses and income in 3 seconds, keep monthly budgets, fixed costs, and contract deadlines in view, and protect your finances with PIN or biometrics—100% offline, no cloud, no bank login, and a fair one-time purchase instead of a subscription.</p>
+      <div class="app-tags">
+        <span class="app-tag">3-second logging</span>
+        <span class="app-tag">Budgets &amp; fixed costs</span>
+        <span class="app-tag">Contract deadlines</span>
+        <span class="app-tag">One-time purchase</span>
+      </div>
+      <div class="about-footer">
+        <span class="play-soon">Coming soon on Google Play</span>
+      </div>
+    </section>
+
+    <p><a href="../#imprint-en">Imprint →</a></p>
+
+    <section id="privacy-en" class="doc-section">
+      <h2>Privacy Policy</h2>
+      <p class="updated">As of 2026-12-11</p>
+      <details class="inline-toggle">
+        <summary><span class="inline-toggle-title">1. Controller</span><span class="toggle-hint">Show address</span></summary>
+        <div class="inline-toggle-body">
+          <p>AJ Clarity Systems · Owner: Alexander Jentzsch, Mühlbauerweg 15, 09128 Chemnitz, Germany · Email: support@ajclaritysystems.com</p>
+        </div>
+      </details>
+      <h3>2. Core Principle: 100% Local &amp; Offline</h3>
+      <p>MonoBudget operates no backend servers, requires no user account, never connects to your bank, and includes zero advertising, analytics, or tracking SDKs. All your transactions, budgets, fixed costs, contract deadlines, and settings are stored exclusively in local app storage on your device.</p>
+      <h3>3. PIN &amp; Biometric Lock</h3>
+      <p>If you optionally enable the app lock, your 4-digit PIN is stored strictly locally as a SHA-256 hash. Optional biometric unlock (fingerprint / Face ID) is handled entirely by your device's operating system; MonoBudget never accesses biometric data.</p>
+      <h3>4. Local Backups &amp; CSV Export</h3>
+      <p>When you create a JSON backup or CSV export, the file is generated locally on your explicit request and passed to your device's share sheet. AJ Clarity Systems never has access to your exported files.</p>
+      <h3>5. In-App Purchase via Google Play</h3>
+      <p>If you unlock MonoBudget Pro (one-time purchase, no subscription), payment is processed exclusively by Google Play (Google Ireland Limited). AJ Clarity Systems never receives payment or banking details—only the purchase confirmation from Google Play.</p>
+      <h3>6. Deleting Your Data</h3>
+      <p>Because all data stays strictly on your device, you can permanently remove all data at any time by clearing MonoBudget's app storage in Android settings or uninstalling the app.</p>
+      <h3>7. Your Rights (GDPR)</h3>
+      <p>You have the right to access, rectify, or delete your data and to lodge a complaint with a supervisory authority. Contact us anytime at support@ajclaritysystems.com.</p>
+    </section>
+
+    <section id="terms-en" class="doc-section">
+      <h2>Terms of Use</h2>
+      <p class="updated">As of 2026-12-11</p>
+      <p>MonoBudget is a personal expense and budget tracker for your own financial overview. The app does not provide tax, legal, or financial advice; you remain responsible for the accuracy of your entries and meeting any contract cancellation deadlines.</p>
+      <p>MonoBudget Pro is a one-time payment (lifetime license) via Google Play tied to your Google account—with no recurring subscription. Refunds follow Google Play's standard refund policy.</p>
+    </section>
+  </div>
+
+  <footer>
+    <p>© 2026 AJ Clarity Systems</p>
+  </footer>
+</main>
+
+<script>
+  // Die Klasse setzt das Skript selbst: ohne JavaScript bleiben beide
+  // Sprachen sichtbar, statt dass eine unerreichbar verschwindet.
+  document.documentElement.classList.add('js');
+
+  var blocks = document.querySelectorAll('.lang');
+  var buttons = document.querySelectorAll('.switch button');
+
+  function show(code) {
+    blocks.forEach(function (b) { b.hidden = b.dataset.lang !== code; });
+    buttons.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.set === code));
+    });
+    document.documentElement.lang = code;
+    try { localStorage.setItem('legal-lang', code); } catch (e) {}
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () { show(b.dataset.set); });
+  });
+
+  // Reihenfolge: was zuletzt gewaehlt wurde, sonst die Sprache des Browsers,
+  // sonst Deutsch.
+  var saved = null;
+  try { saved = localStorage.getItem('legal-lang'); } catch (e) {}
+  var browser = (navigator.language || 'de').slice(0, 2);
+  show(saved === 'en' || saved === 'de' ? saved : browser === 'en' ? 'en' : 'de');
+
+  // Wenn ueber einen Link (#imprint-de / #imprint-en) auf das Impressum
+  // gesprungen wird, automatisch aufklappen (1-Klick-Erreichbarkeit).
+  function openTargetDetails(hash) {
+    if (!hash || hash.length < 2) return;
+    var el = document.getElementById(hash.slice(1));
+    if (el && el.tagName === 'DETAILS') {
+      el.open = true;
+    }
+  }
+  openTargetDetails(window.location.hash);
+  window.addEventListener('hashchange', function () {
+    openTargetDetails(window.location.hash);
+  });
+  document.querySelectorAll('a[href^="#imprint-"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      openTargetDetails(a.getAttribute('href'));
+    });
+  });
+</script>
+</body>
+</html>
